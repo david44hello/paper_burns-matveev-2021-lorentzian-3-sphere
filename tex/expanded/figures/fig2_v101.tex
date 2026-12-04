@@ -1,0 +1,87 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  every node/.append style={execute at begin node={\emergencystretch=0pt\hyphenpenalty=10000\exhyphenpenalty=10000\thickmuskip=5mu\medmuskip=4mu}},
+  track1/.style={
+    draw=blue!60!black, line width=1.0pt, fill=blue!6,
+    rounded corners=3pt, align=center, inner sep=5.5pt, text width=6.70cm
+  },
+  track2/.style={
+    draw=black!75, double, line width=0.85pt, fill=black!5,
+    rounded corners=3pt, align=center, inner sep=5.5pt, text width=6.70cm
+  },
+  trackhdr/.style={font=\bfseries\scriptsize, text=black!80},
+  basebox/.style={
+    draw=black!75, dashed, line width=0.95pt, fill=black!4,
+    rounded corners=3pt, align=center, inner sep=6pt, text width=14.6cm
+  },
+  contrabox/.style={
+    draw=green!45!black, line width=1.5pt, fill=green!10,
+    rounded corners=4pt, align=center, inner sep=6pt, text width=14.6cm
+  },
+  arr/.style={->, line width=1.15pt, draw=black!80, shorten >=2pt, shorten <=2pt}
+]
+
+\node[font=\bfseries\footnotesize, text=black!85] (pipehdr) at (0, 1.02)
+  {Proof-by-contradiction pipeline for Theorem~\ref{thm:main} (colors track proof branches, not Fig.~\ref{fig:tldr} status)};
+
+\node[basebox] (start) at (0, 0)
+  {\textbf{Assumption for contradiction:} Non-proportional pair $(g, \bar{g})$ on $S^3$ (non-scalar Benenti $L$ solving~\eqref{eq:sinjukov}).\\
+   By \textbf{(P1)} \cite{BM15}, all eigenvalues are real everywhere: $\lambda_1(x) \le \lambda_2(x) \le \lambda_3(x)$. By Lemma~\ref{lem:no-affine}, $\nabla L \not\equiv 0$.};
+
+\node[trackhdr] (hdr1) at (-3.90, -1.42) {Track I: Existence of a global constant root $c_*$};
+\node[trackhdr] (hdr2) at (3.90, -1.42) {Track II: Exclusion of every global constant root};
+
+\node[track1, anchor=north] (L1) at (-3.90, -1.78)
+  {\textbf{1. Measure-Zero Multiple Values (Theorem~\ref{thm:measure-zero})}\\[2pt]
+   Indefinite $2$-blocks: ${W(s) = 2 - 2ks}$ on compact fibers.\\
+   $J_3$ triples: transport surface $\Sigma_c$ and ${E(b) = 4k \neq 0}$.\\
+   $\Longrightarrow\;\meas(C_{\mathrm{mult}})=0$, so $U_{\mathrm{sim}}\neq\emptyset$ (Corollary~\ref{cor:simple-nonempty}).};
+
+\node[track1, below=0.56cm of L1] (L2)
+  {\textbf{2. Chamber Recurrence (Theorem~\ref{thm:chamber-const})}\\[2pt]
+   Normalized timelike flow $\Phi_s$ is complete on each chamber $C\subset U_{\mathrm{sim}}$.\\
+   Recurrence on finite-mass gap-separated sets $D_\delta$ forces\\
+   at least one constant root on $C$: $|\mathcal{E}(C)|\in\{1,2\}$.};
+
+\node[track1, below=0.56cm of L2] (L3)
+  {\textbf{3. Global Propagation (Theorem~\ref{thm:global-const})}\\[2pt]
+   Finite volume blocks spectator mixed collisions (Lemma~\ref{lem:no-spectator-mixed}).\\
+   Continuous selector\\
+   $E\colon S^3\to C_{\mathrm{mult}}\cup\{\text{chamber consts}\}$\\
+   has measure-zero image $\stackrel{\text{IVT}}{\Longrightarrow}\;\exists\, c_*\in\R$ global root.};
+
+\node[track2, anchor=north] (R1) at (3.90, -1.78)
+  {\textbf{A. No Isometric $T^2$-Action for Non-Scalar $L$ (Lemma~\ref{lem:no-T2})}\\[2pt]
+   \textbf{(P4)} fixes $L$ under $T^2$; \textbf{(P6)} gives two singular circles.\\
+   At an intermediate torus, global norms ${G_i = k_i(a - c_i)}$ force\\
+   two \emph{orthogonal} generators to both be timelike (${G_1, G_2 < 0}$),\\
+   impossible in signature $(-,+,+)$.};
+
+\node[track2, below=0.56cm of R1] (R2)
+  {\textbf{B. No Isometric $S^1$-Action for Non-Scalar $L$ (Theorem~\ref{thm:no-S1})}\\[2pt]
+   Levi-Civita separation splits by $0,1,2,$ or $3$ nonzero components of $K$.\\
+   $2$ nonzero $\Rightarrow$ quartic division $\Rightarrow$ $T^2$-action (Lemma~\ref{lem:no-T2}).\\
+   $1$ nonzero $\Rightarrow$ locally free: closed form upstairs on $S^3$;\\
+   fixed circle: shortest $q$-geodesic sign contradiction on $D^2$.};
+
+\node[track2, below=0.56cm of R2] (R3)
+  {\textbf{C. No Global Constant Root (Theorem~\ref{thm:no-global-const})}\\[2pt]
+   Rank-$\le 1$ shift impossible (Lemma~\ref{lem:no-rank1}).\\
+   Signed-square Killing prolongation of $Q_{c_*}$ yields global Killing\\
+   field $\alpha^\sharp\neq 0 \;\stackrel{\mathbf{(P5)}}{\Longrightarrow}\;$ compact torus with $S^1\subset\Isom(S^3,g)$ (contradicts~B).};
+
+\node[contrabox, anchor=north] (bot) at ($(start.south |- R3.south) + (0, -0.64cm)$)
+  {\textbf{CONTRADICTION (Section~\ref{sec:propagation}):} Theorem~\ref{thm:global-const} supplies a global constant eigenvalue $c_*$,\\
+   contradicting Theorem~\ref{thm:no-global-const}. Hence $L$ is a constant multiple of $I$, so $\bar{g}$ is a constant multiple of $g$.};
+
+\draw[arr] (start.south -| L1.north) -- (hdr1.north);
+\draw[arr] (start.south -| R1.north) -- (hdr2.north);
+\draw[arr] (L1.south) -- (L2.north);
+\draw[arr] (L2.south) -- (L3.north);
+\draw[arr] (R1.south) -- (R2.north);
+\draw[arr] (R2.south) -- (R3.north);
+\draw[arr] (L3.south) -- (L3.south |- bot.north);
+\draw[arr] (R3.south) -- (R3.south |- bot.north);
+
+\end{tikzpicture}

@@ -1,0 +1,110 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  every node/.append style={execute at begin node={\emergencystretch=0pt\hyphenpenalty=10000\exhyphenpenalty=10000\thickmuskip=5mu\medmuskip=4mu}},
+  panelbox/.style={draw=black!28, line width=0.65pt, fill=black!1.2, rounded corners=4pt}
+]
+
+\draw[panelbox] (0.0, -3.55) rectangle (7.6, 3.35);
+\node[font=\bfseries\scriptsize, anchor=west] at (0.24, 3.00) {(a) Case 1: Locally free $S^1$-action (schematic)};
+
+\begin{scope}
+  \clip[rounded corners=6pt] (0.30, -1.76) rectangle (7.30, 2.58);
+  \fill[blue!4] (0.30, -1.76) rectangle (7.30, 2.58);
+
+  \draw[blue!48!black, line width=0.55pt, ->] (0.44, 1.72) .. controls (2.20, 1.88) and (5.00, 1.58) .. (7.16, 1.72);
+  \draw[blue!48!black, line width=0.55pt, ->] (0.44, 1.40) .. controls (2.20, 1.54) and (5.00, 1.28) .. (7.16, 1.40);
+  \draw[blue!48!black, line width=0.55pt, ->] (0.44, -1.56) .. controls (2.20, -1.46) and (5.00, -1.64) .. (7.16, -1.56);
+
+  \fill[black!10]
+    (0.56, -0.04) .. controls (0.56, 1.24) and (2.10, 1.36) .. (3.24, 1.28)
+                  .. controls (4.50, 1.20) and (5.20, 0.88) .. (5.16, -0.06)
+                  .. controls (5.12, -0.92) and (4.26, -1.08) .. (3.00, -1.02)
+                  .. controls (1.76, -0.96) and (0.56, -0.94) .. (0.56, -0.04) -- cycle;
+  \draw[black!78, dashed, line width=1.0pt]
+    (0.56, -0.04) .. controls (0.56, 1.24) and (2.10, 1.36) .. (3.24, 1.28)
+                  .. controls (4.50, 1.20) and (5.20, 0.88) .. (5.16, -0.06)
+                  .. controls (5.12, -0.92) and (4.26, -1.08) .. (3.00, -1.02)
+                  .. controls (1.76, -0.96) and (0.56, -0.94) .. (0.56, -0.04) -- cycle;
+
+  \fill[violet!16]
+    (1.22, -0.04) .. controls (1.20, 0.58) and (2.00, 0.74) .. (2.82, 0.60)
+                  .. controls (3.34, 0.52) and (3.92, 0.74) .. (4.42, 0.44)
+                  .. controls (4.70, 0.26) and (4.66, -0.46) .. (4.18, -0.60)
+                  .. controls (3.52, -0.76) and (3.00, -0.50) .. (2.34, -0.62)
+                  .. controls (1.60, -0.74) and (1.24, -0.44) .. (1.22, -0.04) -- cycle;
+  \draw[violet!65!black, line width=1.25pt]
+    (1.22, -0.04) .. controls (1.20, 0.58) and (2.00, 0.74) .. (2.82, 0.60)
+                  .. controls (3.34, 0.52) and (3.92, 0.74) .. (4.42, 0.44)
+                  .. controls (4.70, 0.26) and (4.66, -0.46) .. (4.18, -0.60)
+                  .. controls (3.52, -0.76) and (3.00, -0.50) .. (2.34, -0.62)
+                  .. controls (1.60, -0.74) and (1.24, -0.44) .. (1.22, -0.04) -- cycle;
+
+  \foreach \xx/\yy in {0.90/0.36, 0.94/-0.42, 2.86/-0.79, 4.86/0.36, 4.80/-0.44} {
+    \draw[black!85, line width=0.75pt, {Stealth[length=3.0pt,width=2.1pt]}-{Stealth[length=3.0pt,width=2.1pt]}]
+      (\xx-0.09, \yy-0.13) -- (\xx+0.09, \yy+0.13);
+  }
+\end{scope}
+
+\draw[blue!60!black, line width=1.0pt, rounded corners=6pt] (0.30, -1.76) rectangle (7.30, 2.58);
+
+\begin{scope}[shift={(5.30, -0.96)}]
+  \fill[white, fill opacity=0.96, rounded corners=2pt] (0, 0) rectangle (1.88, 1.82);
+  \draw[black!55, line width=0.6pt, rounded corners=2pt] (0, 0) rectangle (1.88, 1.82);
+  \node[font=\scriptsize\bfseries] at (0.94, 1.60) {cutoff $\chi(\lambda)$};
+  \draw[black!60, line width=0.5pt, ->] (0.40, 0.42) -- (1.76, 0.42);
+  \draw[black!60, line width=0.5pt, ->] (0.40, 0.42) -- (0.40, 1.40);
+  \draw[black!35, dotted, line width=0.45pt] (0.40, 1.12) -- (1.64, 1.12);
+  \draw[black!45, dotted, line width=0.45pt] (1.04, 0.42) -- (1.04, 1.16);
+  \node[font=\scriptsize, anchor=east] at (0.37, 1.12) {$1$};
+  \node[font=\scriptsize, anchor=east] at (0.37, 0.42) {$0$};
+  \node[font=\scriptsize] at (1.04, 0.20) {$c$};
+  \node[font=\scriptsize] at (1.64, 0.20) {$\lambda$};
+  \draw[violet!65!black, line width=1.10pt]
+    (0.46, 0.42) -- (0.58, 0.42) .. controls (0.72, 0.42) and (0.78, 1.12) .. (0.92, 1.12)
+    -- (1.16, 1.12) .. controls (1.30, 1.12) and (1.36, 0.42) .. (1.50, 0.42) -- (1.62, 0.42);
+\end{scope}
+
+\node[fill=white, fill opacity=0.95, text opacity=1, rounded corners=1.5pt, inner sep=2.2pt, font=\scriptsize\bfseries, anchor=north west]
+  at (0.44, 2.48) {Ambient $S^3$: $\eta_0 = K^\flat / g(K,K)$ on $S^3 \setminus H$};
+\node[fill=white, fill opacity=0.95, text opacity=1, rounded corners=1.5pt, inner sep=1.4pt, font=\scriptsize\bfseries, text=blue!55!black]
+  at (6.26, 1.94) {$S^1$ orbits $K$};
+\node[fill=white, fill opacity=0.94, text opacity=1, rounded corners=1.5pt, inner sep=1.6pt, font=\scriptsize\bfseries]
+  at (2.88, 0.96) {Splitting nbhd $W \supset H$};
+\node[fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.5pt, inner sep=1.8pt, align=center, font=\scriptsize]
+  at (2.92, -0.04) {\textbf{Zero set $H = \{\lambda = c\}$}\\$\ker\eta_1 = N \oplus F$};
+\node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.5pt, inner sep=1.6pt, font=\scriptsize\bfseries]
+  at (2.06, -1.24) {$N$ transverse to $K$};
+\draw[black!80, line width=0.6pt, ->] (1.28, -1.10) -- (1.02, -0.60);
+
+\node[draw=black!55, fill=white, rounded corners=2pt, align=center, inner sep=4.5pt, text width=6.9cm] at (3.80, -2.72)
+  {Global patched $1$-form $\eta = \chi(\lambda)\eta_1 + (1-\chi(\lambda))\eta_0$:\\
+   $d\lambda\wedge(\eta_1-\eta_0)=0 \;\Rightarrow\; d\eta = 0$, $\eta(K)=1 \;\Rightarrow\;$ contradicts $H^1(S^3)=0$.};
+
+\draw[panelbox] (8.0, -3.55) rectangle (15.6, 3.35);
+\node[font=\bfseries\scriptsize, anchor=west] at (8.24, 3.00) {(b) Case 2: Fixed-circle $S^1$-action (disk $D^2$)};
+
+\fill[blue!5] (11.42, 0.24) circle (1.84cm);
+\draw[black!85, line width=1.6pt] (11.42, 0.24) circle (1.84cm);
+
+\node[black, align=center] at (11.65, 2.44)
+  {\textbf{$\partial D^2$ (fixed circle):} axial eigenvalue $d < c$};
+
+\fill[green!40!black] (10.56, -0.10) circle (3.0pt);
+\node[black, align=center, inner sep=1pt] at (11.42, -0.82)
+  {\textbf{$p_0 \in \operatorname{int} D^2$ ($\bullet$)}\\$K$ timelike\\$\bar{L}-cI > 0$};
+
+\node[fill=red!65!black, minimum size=5.5pt, inner sep=0pt] (q1) at (13.01, 1.16) {};
+\node[black, anchor=west, align=left] at (13.18, 1.24)
+  {\textbf{$q_1 \in \partial D^2$ ($\blacksquare$)}\\$I_c \le 0$};
+
+\draw[black, line width=1.35pt, ->, shorten >=3.5pt, shorten <=3.5pt]
+  (10.56, -0.10) .. controls (11.35, 0.36) and (12.12, 0.74) .. (q1.center)
+  node[pos=0.44, above=3pt, sloped, black, inner sep=1pt] {shortest $q$-geodesic $\gamma$};
+
+\node[draw=black!55, fill=white, rounded corners=2pt, align=center, inner sep=4.5pt, text width=7.0cm] at (11.80, -2.72)
+  {Conserved $I_c(\dot\gamma) = q(\adj(\bar{L}-cI)\dot\gamma,\dot\gamma)$:\\
+   \textbf{$I_c > 0$ at $p_0$ ($\bullet$)} \; vs.\\
+   \textbf{$I_c \le 0$ at $q_1 \in \partial D^2$ ($\blacksquare$)} $\;\Rightarrow\;$ contradiction.};
+
+\end{tikzpicture}
