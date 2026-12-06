@@ -1,6 +1,6 @@
 version: v0.4
 project:
-  name: The Burns–Matveev (2021) Lorentzian 3-sphere problem has a negative answer
+  name: Switching and Sol Sharpness Examples for the Burns–Matveev (2021) Lorentzian 3-Sphere Problem
   description: >-
     This is a partial Lean 4.35.0 formalization of the paper "The Burns–Matveev (2021) Lorentzian
     3-sphere problem has a negative answer" (Dave Goel, Focused v1.05). The standalone Mathlib-only
@@ -16,7 +16,8 @@ project:
     metrics, exact three-chamber spectral decomposition {3} -> {2, 3} -> {2} with no global
     constant root, and vanishing of every compatible triple of smooth global common Killing fields
     (Myers-Steenrod Lie-group discreteness stays in the paper); (2) Proposition 1.4 (6
-    declarations): explicit SL(2, Z) matrices, free SolPi1 action, universal quotient covering map
+    declarations): explicit SL(2, Z) matrices P and A = P^2 and determinant -1 reflection matrices
+    B_0 and B_1 in GL(2, Z), free SolPi1 action, universal quotient covering map
     R x R^2 -> SolSemiBundle, compact Hausdorff quotient, infinite deck group, Hom(SolPi1, R) = 0,
     absence of a normal infinite cyclic subgroup in SolIndexTwoPi1, full orientation- and
     time-orientation-preserving metric invariance of C^inf Lorentzian solG and solGbar, non-affine
@@ -230,7 +231,8 @@ fidelity:
     metrics, exact three-chamber spectral decomposition {3} -> {2, 3} -> {2} with no global root,
     and vanishing of every compatible triple of smooth global common Killing fields, while
     Lie-group discreteness of the common isometry group (Myers-Steenrod) stays in the paper; (2)
-    Proposition 1.4 (prop_1_4_*) proves the explicit SL(2, Z) matrices, free SolPi1 action,
+    Proposition 1.4 (prop_1_4_*) proves the explicit SL(2, Z) matrices P and A = P^2 and
+    determinant -1 reflection matrices B_0 and B_1 in GL(2, Z), free SolPi1 action,
     universal quotient covering map, compact Hausdorff quotient, infinite deck group,
     Hom(SolPi1, R) = 0, absence of a normal Z subgroup in SolIndexTwoPi1, full orientation- and
     time-orientation-preserving metric invariance, non-affine projective equivalence, upstairs
@@ -260,7 +262,7 @@ review:
     full kernel_replay.sh (27/27 declaration-bearing modules replayed by leanchecker, 53,005-record
     export accepted by all 6 bundled export checkers and standalone nanoda 0.4.32), and 3-mode
     44-target lake comparator (standard, 6-kernel --paranoid, external nanoda 0.4.32, and negative
-    changed-conclusion control). For this pure Apache-2.0 palomar/v2.02 snapshot, an independent
+    changed-conclusion control). For this pure Apache-2.0 palomar/v2.03 snapshot, an independent
     verifier confirmed byte-identity of lean/BurnsMatveev/ and comparator/, verified check.sh and
     local Palomar prepare with zero issues, verified zero license or hygiene leaks and sole author
     metadata, and verified the 13-target RegistryChallenge/RegistrySolution comparator (standard,
@@ -298,7 +300,7 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: Unconditional proof of topology, C^inf non-proportional projective Lorentzian metrics, exact three-chamber spectral decomposition with no global root, and vanishing of every compatible triple of smooth global common Killing fields; Myers-Steenrod Lie-group discreteness remains in the paper.
-  - source: Proposition 1.4 (Sol matrices) Explicit SL(2, Z) matrices P, B_0, B_1, A = P^2, future cone preservation, and free SolPi1 action
+  - source: Proposition 1.4 (Sol matrices) Explicit SL(2, Z) matrices P and A = P^2, determinant -1 matrices B_0 and B_1 in GL(2, Z), future cone preservation, and free SolPi1 action
     lean: BurnsMatveevRegistry.prop_1_4_sol_matrices
     module: RegistryChallenge
     status: proved
