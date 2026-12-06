@@ -1,18 +1,25 @@
-# The Burns–Matveev (2021) Lorentzian 3-sphere problem has a negative answer
+# The Burns--Matveev (2021) Lorentzian 3-sphere problem has a negative answer (Lean 4 Formalization)
 
 Author: Dave Goel
 
-Copyright (C) Dave Goel 2026--now. All rights reserved.
+This branch (`palomar/v2.01`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDFs and LaTeX sources lives on `main` and at the links below).
 
-## Papers (Zenodo)
+## Papers (v1.05)
 
-- Focused paper (v1.05, 26 pp.): https://doi.org/10.5281/zenodo.24816938
-- Expanded version (v1.05, 32 pp.): https://doi.org/10.5281/zenodo.24816886
+- **Focused paper (v1.05, 26 pp.):** *The Burns--Matveev (2021) Lorentzian 3-sphere problem has a negative answer*
+  - Hexagon: https://hexagonmath.org/2612.00415
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24816938
+- **Expanded companion (v1.05, 32 pp.):** *Expanded Version of "The Burns--Matveev (2021) Lorentzian 3-sphere problem has a negative answer"*
+  - Hexagon: https://hexagonmath.org/2612.00416
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24816886
 
 ## Contents
 
-- `paper/` — frozen PDFs of the focused paper (`Goel_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer.pdf`) and expanded version (`Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer.pdf`).
-- `tex/short/` — public LaTeX source for the focused paper.
-- `tex/expanded/` — public LaTeX source for the expanded version.
+- [lean/](lean/) — Partial Lean 4.35.0 formalization (library `BurnsMatveev`, built on Mathlib) with zero custom Lean axioms and zero proof holes anywhere in `lean/BurnsMatveev/` or `lean/RegistrySolution.lean`:
+  - **Palomar Registry standalone 26-target unconditional suite (`RegistryChallenge.lean`, `RegistrySolution.lean`, `comparator.json`, `formalization.yaml`):** compares 26 genuinely unconditional declarations proved from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone without any global sphere-assumption records — all 15 Section 7 counterexample declarations (Propositions 1.3 and 1.4 and Remarks 7.1 and 7.2, with off-Lean Myers--Steenrod Lie-group discreteness, Hurewicz/Poincaré duality, quotient metric descent, Scott non-Seifert, arbitrary complete warped-product surface, and cocompact Heisenberg quotient bridges documented in `formalization.yaml` and `WHAT_TO_READ.md`) plus 11 standalone Sections 3--6 algebraic, ODE, analytic, and ergodic core lemmas.
+  - **Companion 44-declaration library (`BurnsMatveev.Paper.Statements`):** additionally includes 6 further abstracted Sections 2--6 cores, 1 constant-pair joint inhabitation witness, and 11 conditional global rigidity deduction checks for Theorem 1.1, Corollary 1.2, and Sections 3--6 (which assume both published inputs `PublishedInputsS3` and intermediate geometric conclusions `S3SmoothLorentzianFoundation` from the paper, and are therefore intentionally excluded from `RegistryChallenge.lean`). Start with [lean/README.md](lean/README.md), [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md), and [lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md).
+- [comparator/](comparator/) — 44-target companion `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 44 mapped declarations against `lean/`. See [comparator/README.md](comparator/README.md).
 
-The Lean 4 formalization will follow with version 2.
+## License
+
+Copyright (C) Dave Goel 2026--now. All files in this snapshot are licensed under the Apache License, Version 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
