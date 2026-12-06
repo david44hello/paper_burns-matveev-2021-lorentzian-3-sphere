@@ -63,19 +63,21 @@
 
 \title{Expanded Version of ``The Burns--Matveev (2021) Lorentzian\\ 3-sphere problem has a negative answer''}
 \author{Dave Goel}
-\date{\small First version: December 3, 2026. This version: December 4, 2026.}
+\date{\small First version: December 3, 2026. This version: December 6, 2026.}
 
 \begin{document}
 \maketitle
 
 \begin{center}
-\small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Gfocused}: \url{https://doi.org/10.5281/zenodo.24816938}
+\small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Gfocused}: \url{https://hexagonmath.org/2612.00415}
 \end{center}
 \vspace{4pt}
 
 \begin{abstract}
-Two pseudo-Riemannian metrics on the same smooth manifold are \emph{projectively} (or \emph{geodesically}) \emph{equivalent} if they share the same unparametrized geodesics. In Riemannian geometry, the \mbox{$3$-sphere} and all lens spaces admit abundant non-proportional projectively equivalent metrics. In \emph{Open Problems and Questions about Geodesics} (2021), Burns and Matveev posed as the simplest global test problem in indefinite signature whether the $3$-sphere admits two non-proportional projectively equivalent Lorentzian metrics (Question~12.0.5). We answer this question in the negative: any two smooth ($C^\infty$) projectively equivalent Lorentzian metrics on the $3$-sphere---and hence, via the universal cover, on every closed smooth $3$-manifold with finite fundamental group---must be constant multiples of one another, with no analyticity, completeness, symmetry, or genericity assumptions. Explicit smooth counterexamples with discrete common isometry group (a simply connected noncompact $3$-manifold and a closed, orientable, time-orientable, geodesically complete rational homology $3$-sphere) show that both compactness and finiteness of the fundamental group are necessary. Beyond the focused article~\cite{Gfocused}, this expanded edition adds a six-family catalogue of flexible closed Lorentzian $3$-manifolds, full line-by-line worked calculations, and self-contained $3$-dimensional alternative proofs.
+Two pseudo-Riemannian metrics on the same smooth manifold are \emph{projectively} (or \emph{geodesically}) \emph{equivalent} if they share the same unparametrized geodesics. In Riemannian geometry, the \mbox{$3$-sphere} and all lens spaces admit abundant non-proportional projectively equivalent metrics. In \emph{Open Problems and Questions about Geodesics} (2021), Burns and Matveev posed as the simplest global test problem in indefinite signature whether the $3$-sphere admits two non-proportional projectively equivalent Lorentzian metrics (Question~12.0.5). We answer this question in the negative: any two smooth ($C^\infty$) projectively equivalent Lorentzian metrics on the $3$-sphere---and hence, via the universal cover, on every closed smooth $3$-manifold with finite fundamental group---must be constant multiples of one another, with no analyticity, completeness, symmetry, or genericity assumptions. Explicit smooth counterexamples with discrete common isometry group (a simply connected noncompact $3$-manifold and a closed, orientable, time-orientable, geodesically complete rational homology $3$-sphere) show that both compactness and finiteness of the fundamental group are necessary. Beyond the focused article~\cite{Gfocused}, this expanded edition adds a six-family catalogue of flexible closed Lorentzian $3$-manifolds, full line-by-line worked calculations, and self-contained $3$-dimensional alternative proofs. Lean verifies parts of the rigidity proof and the explicit counterexample calculations.\footnotemark[1]
 \end{abstract}
+\footnotetext[1]{\raggedright Lean~4 checks the deductions in Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1} given published inputs and intermediate geometric conclusions assumed from the paper, and proves the coordinate constructions, geodesic completeness, and vanishing of common Killing fields in Propositions~\ref{prop:noncompact} and~\ref{prop:sol-sharp} from Lean's three standard axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}, with Propositions~\ref{prop:noncompact} and~\ref{prop:sol-sharp} and Remark~\ref{rem:bm11-conj} registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000033&version=1}); Lean source: \url{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/v2.00/lean}}
+\setcounter{footnote}{1}
 
 \section{Introduction}\label{sec:intro}
 
@@ -147,8 +149,8 @@ The proof of Theorem~\ref{thm:main} (Sections~\ref{sec:prelim}--\ref{sec:propaga
 
 \begin{figure}[t]
 \centering
-\input{figures/fig2_v101}
-\caption{Proof-by-contradiction pipeline for Theorem~\ref{thm:main} (blue and gray distinguish the two proof tracks rather than Figure~\ref{fig:tldr}'s status colors). Track~I establishes a global constant eigenvalue $c_*$ on $S^3$; Track~II rules out every global constant eigenvalue via Killing prolongation and exclusion of isometric $T^2$- and $S^1$-actions on $S^3$.}
+\input{figures/fig2_v200}
+\caption{Proof-by-contradiction pipeline for Theorem~\ref{thm:main}. Track~I (left, solid blue) establishes a global constant eigenvalue $c_*$ on $S^3$; Track~II (right, double gray) rules out every global constant eigenvalue via Killing prolongation and exclusion of isometric $T^2$- and $S^1$-actions on $S^3$.}
 \label{fig:arch}
 \end{figure}
 
@@ -824,7 +826,8 @@ Ann. Henri Lebesgue \textbf{3} (2020), 407--471;\newline
 D.~Goel,
 \emph{The Burns--Matveev (2021) Lorentzian 3-sphere problem has a negative answer},
 focused preprint, 2026;\newline
-\url{https://doi.org/10.5281/zenodo.24816938}
+\url{https://hexagonmath.org/2612.00415}\newline
+(Zenodo: \url{https://doi.org/10.5281/zenodo.24816938})
 
 \bibitem{KM16}
 B.~Kruglikov and V.~S.~Matveev,
