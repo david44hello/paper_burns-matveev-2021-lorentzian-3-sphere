@@ -7,10 +7,10 @@ Author: Dave Goel
 - Preprints (`paper/`, `tex/`): Copyright (C) Dave Goel 2026--now. All rights reserved.
 - Lean 4 formalization and comparator (`lean/`, `comparator/`): Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
 
-## Papers (v2.00)
+## Papers (v2.01)
 
-- Focused paper (v2.00, 26 pp.): [Hexagon](https://hexagonmath.org/2612.00415) · [Zenodo](https://doi.org/10.5281/zenodo.24816938)
-- Expanded version (v2.00, 32 pp.): [Hexagon](https://hexagonmath.org/2612.00416) · [Zenodo](https://doi.org/10.5281/zenodo.24816886)
+- Focused paper (v2.01, 26 pp.): [Hexagon](https://hexagonmath.org/2612.00415) · [Zenodo](https://doi.org/10.5281/zenodo.24816938)
+- Expanded version (v2.01, 32 pp.): [Hexagon](https://hexagonmath.org/2612.00416) · [Zenodo](https://doi.org/10.5281/zenodo.24816886)
 - Palomar Registry entry (`PALOMAR-2026-12-06-000033`, version 1 — Propositions 1.3 and 1.4 and Remark 7.1): [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000033&version=1)
 
 ## Contents
