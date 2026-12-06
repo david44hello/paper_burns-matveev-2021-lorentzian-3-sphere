@@ -3,11 +3,11 @@ module
 /-
 Palomar Registry Standalone Challenge — Burns–Matveev (2021) Lorentzian 3-Sphere Problem
 
-Standalone Mathlib-only statement module (26 unconditional declarations: 15 Section 7
-counterexample declarations for Propositions 1.3–1.4 and Remarks 7.1–7.2, plus 11 standalone
-Sections 3–6 algebraic/ODE/analytic/ergodic core lemmas).
-All definitions are pure terms without tactic proofs; theorem proofs are intentionally left
-open for `lake comparator` against `RegistrySolution`.
+Standalone Mathlib-only statement module comparing 13 unconditional sharpness counterexample
+declarations for Propositions 1.3 and 1.4 and Remark 7.1 (noncompact simply connected switching
+manifold and closed orientable time-orientable geodesically complete Sol semi-bundle and flat
+Sol torus bundle). All definitions are pure terms without tactic proofs; theorem proofs are
+intentionally left open for `lake comparator` against `RegistrySolution`.
 
 Copyright (C) Dave Goel 2026--now.
 SPDX-License-Identifier: Apache-2.0
@@ -24,14 +24,11 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.GroupTheory.GroupAction.Basic
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.Covering.Quotient
 
@@ -53,14 +50,6 @@ def lorentzDiag3 : Matrix (Fin 3) (Fin 3) ℝ :=
 def IsLorentzian3 (G : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
   G.IsSymm ∧ ∃ P : Matrix (Fin 3) (Fin 3) ℝ, P.det ≠ 0 ∧ Pᵀ * G * P = lorentzDiag3
 
-/-- A `2 × 2` real symmetric matrix is positive definite. -/
-def IsPosDef2 (H : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=
-  H.IsSymm ∧ ∀ v : Fin 2 → ℝ, v ≠ 0 → 0 < dotProduct v (H.mulVec v)
-
-/-- `L` is `G`-self-adjoint: `g(L X, Y) = g(X, L Y)`. -/
-def IsGSelfAdjoint (G L : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
-  (G * L).IsSymm
-
 /-- Characteristic polynomial `χ(L, t) = det(L - t I)`. -/
 def charPoly3 (L : Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) : ℝ :=
   (L - t • (1 : Matrix (Fin 3) (Fin 3) ℝ)).det
@@ -70,24 +59,10 @@ def HasRealSpectrum3 (L : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
   ∃ l₁ l₂ l₃ : ℝ, l₁ ≤ l₂ ∧ l₂ ≤ l₃ ∧
     ∀ t : ℝ, charPoly3 L t = (l₁ - t) * (l₂ - t) * (l₃ - t)
 
-/-- `c` is an eigenvalue of `L` of algebraic multiplicity at least 2. -/
-def IsMultipleEig3 (L : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) : Prop :=
-  ∃ d : ℝ, ∀ t : ℝ, charPoly3 L t = (c - t) ^ 2 * (d - t)
-
 /-- `L` has three distinct real eigenvalues `l₁ < l₂ < l₃`. -/
 def IsSimpleSpectrum3 (L : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
   ∃ l₁ l₂ l₃ : ℝ, l₁ < l₂ ∧ l₂ < l₃ ∧
     ∀ t : ℝ, charPoly3 L t = (l₁ - t) * (l₂ - t) * (l₃ - t)
-
-/-- `L` is a scalar multiple of the identity `I`. -/
-def IsScalar3 (L : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
-  ∃ c : ℝ, L = c • (1 : Matrix (Fin 3) (Fin 3) ℝ)
-
-/-- Second elementary symmetric invariant `σ₂(A)` of a `3 × 3` matrix. -/
-def sigma2_3 (A : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
-  (A 0 0 * A 1 1 - A 0 1 * A 1 0) +
-  (A 0 0 * A 2 2 - A 0 2 * A 2 0) +
-  (A 1 1 * A 2 2 - A 1 2 * A 2 1)
 
 /-- Benenti--Sinjukov tensor `L = |det gbar / det g|^(1/4) gbar⁻¹ g`. -/
 noncomputable def benentiTensor (G Gbar : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -360,7 +335,7 @@ def switchingSimpleLocus : Set SwitchingManifold :=
        (∃ q : Fin 3 → ℝ, x = inclMid q ∧ IsSimpleSpectrum3 (switchA0 q)) ∨
        (∃ p : SwitchingBox, x = inclRight p ∧ IsSimpleSpectrum3 (switchAeRight p.1))}
 
-/-! ## Proposition 1.4 & Remarks 7.1–7.2 Definitions (Sol Semi-Bundle, Warped Product, Heisenberg Nil) -/
+/-! ## Proposition 1.4 & Remark 7.1 Definitions (Sol Semi-Bundle & Flat Sol Torus Bundle) -/
 
 /-- Flat Lorentzian metric `h = -dx^2 + 2 dy^2` on `ℝ^2` / `T^2`. -/
 def solH : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -492,114 +467,7 @@ noncomputable def solL (x : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
 def flatSolG (_ : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.diagonal ![1, -1, 2]
 def flatSolGbar (_ : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.diagonal ![2, -1, 2]
 
-/-- Remark 7.2 coordinate warped product metrics on `ℝ × Σ`. -/
-noncomputable def warpedProdG (f : ℝ → ℝ) (H : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)
-    (x : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
-  let a := f (x 0) - 1
-  let Hxy := H ![x 1, x 2]
-  !![-(a ^ 2), 0, 0; 0, a * Hxy 0 0, a * Hxy 0 1; 0, a * Hxy 1 0, a * Hxy 1 1]
-
-noncomputable def warpedProdGbar (f : ℝ → ℝ) (H : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ)
-    (x : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
-  let b := (f (x 0) - 1) / f (x 0)
-  let Hxy := H ![x 1, x 2]
-  !![-(b ^ 2), 0, 0; 0, b * Hxy 0 0, b * Hxy 0 1; 0, b * Hxy 1 0, b * Hxy 1 1]
-
-/-- Remark 7.2 Heisenberg Nil left translation, Minkowski diffeomorphism, and Lorentzian metrics. -/
-def heisLeftMul (a b c : ℝ) (p : Fin 3 → ℝ) : Fin 3 → ℝ := ![p 0 + a, p 1 + b, p 2 + c + a * p 1]
-noncomputable def heisDiffeo (p : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  ![p 0, p 1 - (1 / 2 : ℝ) * (p 0) ^ 2, p 2 - (1 / 6 : ℝ) * (p 0) ^ 3]
-noncomputable def heisDiffeoInv (q : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  ![q 0, q 1 + (1 / 2 : ℝ) * (q 0) ^ 2, q 2 + (1 / 6 : ℝ) * (q 0) ^ 3]
-def minkG : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 0, 1, 0; 1, 0, 0]
-def heisG (p : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := !![0, -(p 0), 1; -(p 0), 1, 0; 1, 0, 0]
-def heisGbar (p : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := !![1, -(p 0), 1; -(p 0), 1, 0; 1, 0, 0]
-
-/-! ## Unconditional Compared Targets (26 Theorems: 11 Sections 3–6 Cores + 15 Section 7 Counterexamples) -/
-
-theorem lem_3_1_no_affine_linalg
-    (G L : Matrix (Fin 3) (Fin 3) ℝ)
-    (hG : IsLorentzian3 G) (hL : IsGSelfAdjoint G L)
-    (hreal : HasRealSpectrum3 L) (hns : ¬ IsScalar3 L) :
-    (∃ (lam : ℝ) (v : Fin 3 → ℝ),
-      L.mulVec v = lam • v ∧ dotProduct v (G.mulVec v) ≠ 0 ∧
-      ¬ IsMultipleEig3 L lam) ∨
-    (∃ (c σ : ℝ) (K : Matrix (Fin 3) (Fin 3) ℝ) (β : Fin 3 → ℝ),
-      (σ = 1 ∨ σ = -1) ∧ β ≠ 0 ∧ K ≠ 0 ∧ K * K = 0 ∧
-      (K = L - c • (1 : Matrix (Fin 3) (Fin 3) ℝ) ∨
-       K = (L - c • (1 : Matrix (Fin 3) (Fin 3) ℝ)) ^ 2) ∧
-      IsGSelfAdjoint G K ∧
-      (L - c • (1 : Matrix (Fin 3) (Fin 3) ℝ)) ^ 3 = 0 ∧
-      G * K = σ • Matrix.of (fun i j => β i * β j)) := by sorry
-
-theorem lem_3_2_canonical_form_nonnull
-    (G L : Matrix (Fin 3) (Fin 3) ℝ) (lam : ℝ) (v : Fin 3 → ℝ)
-    (hG : IsLorentzian3 G) (hL : IsGSelfAdjoint G L)
-    (hv_ne : v ≠ 0) (hv_eig : L.mulVec v = lam • v)
-    (hsimple : ¬ IsMultipleEig3 L lam) :
-    dotProduct v (G.mulVec v) ≠ 0 := by sorry
-
-theorem thm_4_1_indef_ode
-    (s : ℝ → ℝ) (k : ℝ)
-    (hdiff : ∀ t : ℝ, HasDerivAt s (2 - 2 * k * s t) t)
-    (hbdd : ∃ M : ℝ, ∀ t : ℝ, |s t| ≤ M) :
-    k ≠ 0 ∧ ∀ t : ℝ, s t = 1 / k := by sorry
-
-theorem thm_4_1_triple_bound
-    (N : Matrix (Fin 3) (Fin 3) ℝ)
-    (htr : N.trace = 0) (hreal : HasRealSpectrum3 N) :
-    N.det ^ 2 ≤ (1 / 54 : ℝ) * (N * N).trace ^ 3 := by sorry
-
-theorem thm_4_1_cayley_hamilton_adj (A : Matrix (Fin 3) (Fin 3) ℝ) :
-    A.adjugate =
-      A * A - A.trace • A + sigma2_3 A • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by sorry
-
-theorem lem_5_1_collar_ode
-    (a G : ℝ → ℝ) (c r₁ r₂ : ℝ)
-    (ha : ∀ r ∈ Set.Ioo r₁ r₂, DifferentiableAt ℝ a r)
-    (hG : ∀ r ∈ Set.Ioo r₁ r₂, DifferentiableAt ℝ G r)
-    (hne : ∀ r ∈ Set.Ioo r₁ r₂, a r ≠ c)
-    (hode : ∀ r ∈ Set.Ioo r₁ r₂, (a r - c) * deriv G r = deriv a r * G r) :
-    ∃ k : ℝ, ∀ r ∈ Set.Ioo r₁ r₂, G r = k * (a r - c) := by sorry
-
-theorem thm_5_2_quartic_division
-    (β : Fin 3 → ℝ) (P Q : Matrix (Fin 3) (Fin 3) ℝ)
-    (hβ : β ≠ 0) (hP : P.IsSymm) (hQ : Q.IsSymm)
-    (hquart : ∀ v : Fin 3 → ℝ,
-      ((dotProduct β v) ^ 2 + dotProduct v (P.mulVec v) - dotProduct v (Q.mulVec v)) ^ 2 =
-        4 * (dotProduct β v) ^ 2 * dotProduct v (P.mulVec v)) :
-    ∃ γ : Fin 3 → ℝ,
-      (∀ v : Fin 3 → ℝ, dotProduct v (P.mulVec v) = (dotProduct γ v) ^ 2) ∧
-      (∀ v : Fin 3 → ℝ, dotProduct v (Q.mulVec v) = (dotProduct (β - γ) v) ^ 2) := by sorry
-
-theorem thm_5_2_axis_nonreal (lam₀ : ℝ) (hlam : lam₀ ≠ 0) :
-    ∀ μ : ℝ, (!![0, lam₀; -lam₀, 0] - μ • (1 : Matrix (Fin 2) (Fin 2) ℝ)).det ≠ 0 := by sorry
-
-theorem thm_6_1_gronwall_no_collision
-    (x : ℝ → ℝ) (x₀ C : ℝ) (hC : 0 ≤ C)
-    (hdiff : ∀ t : ℝ, DifferentiableAt ℝ x t)
-    (hbound : ∀ t : ℝ, |deriv x t| ≤ C * |x t - x₀|)
-    (hinit : x 0 ≠ x₀) :
-    ∀ t : ℝ, x t ≠ x₀ := by sorry
-
-theorem thm_6_1_poincare_recurrence
-    {X : Type*} [TopologicalSpace X] [SecondCountableTopology X] [MeasurableSpace X]
-    [OpensMeasurableSpace X]
-    {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]
-    {Φ : X → X} (hΦ : MeasureTheory.MeasurePreserving Φ μ μ)
-    (U : Set X) (hU_meas : MeasurableSet U) (hU_pos : μ U ≠ 0) :
-    ∃ p ∈ U, ∀ V ∈ nhds p, ∀ N : ℕ, ∃ n ≥ N, Φ^[n] p ∈ V := by sorry
-
-theorem lem_6_2_L1_decay_and_attainment
-    (T : ℝ → ℝ) (d l u M : ℝ) (hlu : l < u) (hM : 0 ≤ M)
-    (hd : d = l ∨ d = u)
-    (hdiff : ∀ s : ℝ, DifferentiableAt ℝ T s)
-    (hderiv : ∀ s : ℝ, |deriv T s| ≤ M)
-    (hL1 : MeasureTheory.Integrable (fun s : ℝ => T s - d) MeasureTheory.volume)
-    (hrange : closure (Set.range T) = Set.Icc l u) :
-    Filter.Tendsto T Filter.atTop (nhds d) ∧
-    Filter.Tendsto T Filter.atBot (nhds d) ∧
-    ∃ s_star : ℝ, T s_star = if d = l then u else l := by sorry
+/-! ## Unconditional Switching & Sol Counterexample Targets (13 Theorems: Prop 1.3, Prop 1.4, Rem 7.1) -/
 
 theorem prop_1_3_flatBump_smooth :
     ContDiff ℝ ∞ flatBump := by sorry
@@ -799,32 +667,5 @@ theorem rem_7_1_flat_sol :
     IsAffinelyEquivCoords flatSolG flatSolGbar Set.univ ∧
     IsGeodesicallyCompleteCoords flatSolG ∧
     IsGeodesicallyCompleteCoords flatSolGbar := by sorry
-
-theorem rem_7_2_warped_product
-    (f : ℝ → ℝ) (H₀ : Matrix (Fin 2) (Fin 2) ℝ)
-    (hf_smooth : ContDiff ℝ ∞ f)
-    (hf_gt : ∀ t : ℝ, 1 < f t)
-    (hf_nc : ∃ t₀ : ℝ, deriv f t₀ ≠ 0)
-    (hH₀ : IsPosDef2 H₀) :
-    (∀ x : Fin 3 → ℝ,
-      IsLorentzian3 (warpedProdG f (fun _ => H₀) x) ∧
-      IsLorentzian3 (warpedProdGbar f (fun _ => H₀) x)) ∧
-    IsProjectivelyEquivCoords (warpedProdG f (fun _ => H₀)) (warpedProdGbar f (fun _ => H₀)) Set.univ ∧
-    ¬ IsAffinelyEquivCoords (warpedProdG f (fun _ => H₀)) (warpedProdGbar f (fun _ => H₀)) Set.univ := by sorry
-
-theorem rem_7_2_heisenberg_nil :
-    (∀ p : Fin 3 → ℝ, heisDiffeoInv (heisDiffeo p) = p ∧ heisDiffeo (heisDiffeoInv p) = p) ∧
-    (∀ p : Fin 3 → ℝ,
-      let J := Matrix.of (fun i j => partialDeriv3 (fun q => heisDiffeo q i) j p)
-      Jᵀ * minkG * J = heisG p) ∧
-    (∀ a b c : ℝ, ∀ p : Fin 3 → ℝ,
-      let JL := Matrix.of (fun i j => partialDeriv3 (fun q => heisLeftMul a b c q i) j p)
-      JLᵀ * heisG (heisLeftMul a b c p) * JL = heisG p ∧
-      JLᵀ * heisGbar (heisLeftMul a b c p) * JL = heisGbar p) ∧
-    (∀ p : Fin 3 → ℝ, IsLorentzian3 (heisG p) ∧ IsLorentzian3 (heisGbar p)) ∧
-    (¬ ∃ c : ℝ, ∀ p : Fin 3 → ℝ, heisGbar p = c • heisG p) ∧
-    IsAffinelyEquivCoords heisG heisGbar Set.univ ∧
-    IsGeodesicallyCompleteCoords heisG ∧
-    IsGeodesicallyCompleteCoords heisGbar := by sorry
 
 end BurnsMatveevRegistry

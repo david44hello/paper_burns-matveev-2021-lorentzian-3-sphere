@@ -2,17 +2,6 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "BurnsMatveevRegistry.lem_3_1_no_affine_linalg",
-    "BurnsMatveevRegistry.lem_3_2_canonical_form_nonnull",
-    "BurnsMatveevRegistry.thm_4_1_indef_ode",
-    "BurnsMatveevRegistry.thm_4_1_triple_bound",
-    "BurnsMatveevRegistry.thm_4_1_cayley_hamilton_adj",
-    "BurnsMatveevRegistry.lem_5_1_collar_ode",
-    "BurnsMatveevRegistry.thm_5_2_quartic_division",
-    "BurnsMatveevRegistry.thm_5_2_axis_nonreal",
-    "BurnsMatveevRegistry.thm_6_1_gronwall_no_collision",
-    "BurnsMatveevRegistry.thm_6_1_poincare_recurrence",
-    "BurnsMatveevRegistry.lem_6_2_L1_decay_and_attainment",
     "BurnsMatveevRegistry.prop_1_3_flatBump_smooth",
     "BurnsMatveevRegistry.prop_1_3_tau_properties",
     "BurnsMatveevRegistry.prop_1_3_sinjukov_verified",
@@ -25,9 +14,7 @@
     "BurnsMatveevRegistry.prop_1_4_sol_geodesic_complete",
     "BurnsMatveevRegistry.prop_1_4_sol_discrete_symmetry",
     "BurnsMatveevRegistry.prop_1_4_sol_sharp",
-    "BurnsMatveevRegistry.rem_7_1_flat_sol",
-    "BurnsMatveevRegistry.rem_7_2_warped_product",
-    "BurnsMatveevRegistry.rem_7_2_heisenberg_nil"
+    "BurnsMatveevRegistry.rem_7_1_flat_sol"
   ],
   "definition_names": [],
   "permitted_axioms": [

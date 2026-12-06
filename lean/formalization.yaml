@@ -4,33 +4,39 @@ project:
   description: >-
     This is a partial Lean 4.35.0 formalization of the paper "The Burns–Matveev (2021) Lorentzian
     3-sphere problem has a negative answer" (Dave Goel, Focused v1.05). The standalone Mathlib-only
-    Palomar challenge (lean/RegistryChallenge.lean) compares 26 genuinely unconditional declarations
-    proved from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone, with
-    zero custom Lean axioms, zero sorry anywhere in lean/BurnsMatveev/ or lean/RegistrySolution.lean,
-    and zero global sphere-assumption records: (1) all 15 Section 7 counterexample declarations
-    covering the explicit coordinate constructions, direct 3D Sinjukov PDE verification, smooth
-    collar pullbacks, glued noncompact simply connected topology, three-chamber spectral
-    decomposition {3} -> {2, 3} -> {2}, SL(2, Z) deck-group algebra, universal quotient covering
-    map, compact Hausdorff Sol semi-bundle quotient, infinite deck group, Hom(SolPi1, R) = 0,
+    Palomar challenge (lean/RegistryChallenge.lean) compares 13 genuinely unconditional sharpness
+    counterexample declarations proved from Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound) alone, with zero custom Lean axioms, zero sorry anywhere in
+    lean/BurnsMatveev/ or lean/RegistrySolution.lean, and zero global sphere-assumption records:
+    (1) Proposition 1.3 (6 declarations): the explicit C^inf one-sided flat bump, strictly
+    increasing profile tau, direct 3D coordinate Sinjukov PDE verification on all pieces (avoiding
+    Bolsinov-Matveev 2011 Thm. 4 gluing), smooth collar transition diffeomorphisms and metric /
+    Benenti pullbacks, Hausdorff noncompact simply connected glued manifold SwitchingManifold (with
+    open chart embeddings), chartwise C^inf non-proportional projectively equivalent Lorentzian
+    metrics, exact three-chamber spectral decomposition {3} -> {2, 3} -> {2} with no global
+    constant root, and vanishing of every compatible triple of smooth global common Killing fields
+    (Myers-Steenrod Lie-group discreteness stays in the paper); (2) Proposition 1.4 (6
+    declarations): explicit SL(2, Z) matrices, free SolPi1 action, universal quotient covering map
+    R x R^2 -> SolSemiBundle, compact Hausdorff quotient, infinite deck group, Hom(SolPi1, R) = 0,
     absence of a normal infinite cyclic subgroup in SolIndexTwoPi1, full orientation- and
-    time-orientation-preserving metric invariance, non-affine projective equivalence, upstairs
-    geodesic completeness, and vanishing of smooth global common Killing fields for Propositions 1.3
-    and 1.4 and Remarks 7.1 and 7.2 (while off-Lean geometric bridges — Myers-Steenrod Lie-group
-    discreteness, Hurewicz/universal-coefficients/Poincare-duality rational homology 3-sphere
-    deduction, abstract quotient metric descent and asphericity, Scott 1983 non-Seifert deduction,
-    arbitrary complete warped-product surfaces and periodic descent, cocompact Heisenberg quotient
-    descent, and the unformalized zero-Euler Seifert remark — remain in the paper); and (2) 11
-    standalone unconditional algebraic, ODE, analytic, and ergodic core lemmas from Sections 3-6
-    (Lemmas 3.1 linear algebra, 3.2 Part 1 non-nullness, 5.1 collar ODE, 6.2 L1 decay and
-    attainment, and Theorems 4.1 bounded ODE, triple-point bound, and 3D Cayley-Hamilton adjugate,
-    5.2 quartic division and axis non-real spectrum, and 6.1 Gronwall non-collision and Poincare
-    recurrence). The repository also contains a companion 44-declaration library
-    (BurnsMatveev.Paper.Statements and comparator/) that additionally checks 11 conditional global
-    logical deductions for Theorem 1.1, Corollary 1.2, and Sections 3-6; those 11 conditional
-    declarations are intentionally excluded from RegistryChallenge.lean because they quantify over
-    abstract continuous matrix fields on S^3 and assume both published inputs (PublishedInputsS3)
-    and substantial intermediate geometric conclusions from the paper
-    (S3SmoothLorentzianFoundation).
+    time-orientation-preserving metric invariance of C^inf Lorentzian solG and solGbar, non-affine
+    projective equivalence, upstairs all-initial-data geodesic completeness for both metrics, and
+    vanishing of every smooth SolIndexTwoPi1-invariant common Killing field (rational homology
+    3-sphere via Hurewicz/universal coefficients/Poincare duality, abstract quotient metric descent
+    and asphericity, Myers-Steenrod Lie-group discreteness, and Scott 1983 non-Seifert deduction
+    stay in the paper); and (3) Remark 7.1 (1 declaration): the compact Hausdorff index-two flat
+    Sol torus bundle SolIndexTwoBundle with covering deck group SolIndexTwoPi1, absence of a normal
+    Z subgroup, invariant non-proportional flat affine Lorentzian pair, and upstairs geodesic
+    completeness (Scott 1983 non-Seifert interpretation stays in the paper). The repository also
+    contains a companion 44-declaration library (BurnsMatveev.Paper.Statements and comparator/)
+    that additionally includes Remark 7.2 coordinate calculations, 17 standalone Sections 2-6
+    algebraic/ODE/analytic/ergodic engines, a constant-pair consistency witness, and 11 conditional
+    global logical deductions for Theorem 1.1, Corollary 1.2, and Sections 3-6; those remaining 31
+    declarations are intentionally excluded from RegistryChallenge.lean because the 11 global
+    rigidity deductions assume both published inputs (PublishedInputsS3) and substantial
+    intermediate geometric conclusions from the paper (S3SmoothLorentzianFoundation), while the
+    standalone Sections 2-6 engines and Remark 7.2 coordinate checks omit their global geometric
+    instantiations and quotient/completeness consequences.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -84,8 +90,9 @@ sources:
   note: >-
     Trans. Amer. Math. Soc. 363(8), 2011, 4081-4107 (arXiv:0904.0535, Theorems 1-3). Cited as (P2)
     in the paper; local splitting consequences enter via S3SmoothLorentzianFoundation in the
-    companion conditional 44-target library (not assumed by any of the 26 unconditional targets in
-    RegistryChallenge.lean, where Proposition 1.3 verifies the 3D coordinate Sinjukov PDE directly).
+    companion conditional 44-target library (not assumed by any of the 13 unconditional Switching
+    and Sol targets in RegistryChallenge.lean, where Proposition 1.3 verifies the 3D coordinate
+    Sinjukov PDE directly).
 - title: Local normal forms for geodesically equivalent pseudo-Riemannian metrics
   authors:
   - Alexey V. Bolsinov
@@ -98,7 +105,7 @@ sources:
     Trans. Amer. Math. Soc. 367(9), 2015, 6719-6749 (arXiv:1301.2492v2, Theorem 1.12, Corollary
     1.13 [Corollary 1.12 in the accepted manuscript], and Proposition 2.1). Cited as (P1) and (P3)
     in the paper; supplies PublishedInputsS3.P1_real_spectrum and PublishedInputsS3.P3_geom_mult_ge2
-    in the companion conditional 44-target library (not assumed by any of the 26 unconditional
+    in the companion conditional 44-target library (not assumed by any of the 13 unconditional
     targets in RegistryChallenge.lean).
 - title: Gallot–Tanno theorem for closed incomplete pseudo-Riemannian manifolds and applications
   authors:
@@ -111,8 +118,7 @@ sources:
   note: >-
     Ann. Global Anal. Geom. 38(3), 2010, 259-271 (arXiv:0909.5344, Corollary 5.2). Cited as (P4)
     in the paper; degree-of-mobility consequences enter via S3SmoothLorentzianFoundation in the
-    companion conditional 44-target library (not assumed by any of the 26 unconditional targets in
-    RegistryChallenge.lean).
+    companion conditional 44-target library (not assumed in RegistryChallenge.lean).
 - title: Lorentz dynamics on closed 3-manifolds
   authors:
   - Charles Frances
@@ -125,7 +131,7 @@ sources:
     compactness of Isom(S^3, g) supports PublishedInputsS3.P5_frances_killing_to_S1 (alongside Lie
     theory), while PublishedInputsS3.P5_no_nowhere_zero_null_killing packages the paper's
     stabilizer/free-action/S^2 argument in the companion conditional 44-target library (not assumed
-    by any of the 26 unconditional targets in RegistryChallenge.lean).
+    in RegistryChallenge.lean).
 - title: Classification of the actions of the circle on 3-manifolds
   authors:
   - Frank Raymond
@@ -136,8 +142,7 @@ sources:
   note: >-
     Trans. Amer. Math. Soc. 131, 1968, 51-78 (pp. 51-53, Theorems 1, 4, 6). Cited as (P6) in the
     paper; circle-action classification consequences enter via S3SmoothLorentzianFoundation in the
-    companion conditional 44-target library (not assumed by any of the 26 unconditional targets in
-    RegistryChallenge.lean).
+    companion conditional 44-target library (not assumed in RegistryChallenge.lean).
 - title: Ricci Flow and the Poincaré Conjecture
   authors:
   - John Morgan
@@ -149,9 +154,7 @@ sources:
   note: >-
     Clay Mathematics Monographs 3, Amer. Math. Soc., 2007 (preprint arXiv:math/0607607). Used in
     the paper for Corollary 1.2 to identify the universal cover of a closed connected 3-manifold
-    with finite fundamental group as S^3; stays outside Lean (the companion conditional declaration
-    cor_1_2_finite_pi1 takes caller-supplied pullback data FinitePi1PullbackData and is excluded
-    from RegistryChallenge.lean).
+    with finite fundamental group as S^3; stays outside Lean (excluded from RegistryChallenge.lean).
 - title: The geometries of 3-manifolds
   authors:
   - Peter Scott
@@ -167,27 +170,28 @@ sources:
 status:
   scope: >-
     Partial formalization of the Focused paper (v1.05, Hexagon 2612.00415, Zenodo
-    10.5281/zenodo.24816938, 26 pp.) in Lean 4.35.0 with Mathlib v4.35.0. All 26 declarations
+    10.5281/zenodo.24816938, 26 pp.) in Lean 4.35.0 with Mathlib v4.35.0. All 13 declarations
     compared by Palomar in lean/RegistryChallenge.lean are proved unconditionally from Lean's three
     standard axioms (propext, Classical.choice, Quot.sound) with zero custom Lean axioms, zero
     sorry anywhere in lean/BurnsMatveev/ or lean/RegistrySolution.lean, and zero global
-    sphere-assumption records: 15 Section 7 counterexample declarations (Propositions 1.3 and 1.4
-    and Remarks 7.1 and 7.2) and 11 standalone Sections 3-6 algebraic, ODE, analytic, and ergodic
-    core lemmas. Explicitly NOT formalized unconditionally in Lean (and intentionally excluded from
-    RegistryChallenge.lean): (a) the full smooth-manifold rigidity proof of Theorem 1.1 and
-    Corollary 1.2 (Mathlib v4.35.0 lacks indefinite Lorentzian Levi-Civita connections and
-    curvature, geodesic normal neighborhoods, manifold de Rham H^1(S^3; R) = 0, 3-manifold Sard's
-    theorem, isothermal 2D charts, Killing-transport connections, and 3-manifold action
-    classifications; the companion 44-target library checks 11 conditional global deduction steps
-    operating on continuous matrix fields S3LorentzianPair and assuming both PublishedInputsS3 and
-    S3SmoothLorentzianFoundation, plus 6 further abstracted Sections 2-6 cores and 1 constant-pair
-    consistency witness); (b) the off-Lean geometric bridges of Section 7 (Myers-Steenrod Lie-group
-    discreteness of common isometries, Hurewicz/universal-coefficients/Poincare-duality rational
-    homology 3-sphere deduction, abstract quotient metric descent and asphericity, Scott 1983
-    non-Seifert deduction, arbitrary complete warped-product surfaces and periodic descent to S^1,
-    and cocompact Heisenberg quotient descent); (c) the zero-Euler Seifert flat-connection remark
-    in Remark 7.2; and (d) Conjecture 8.1, Open Problem 8.2, and additional material appearing only
-    in the background Expanded companion (Hexagon 2612.00416, Zenodo 10.5281/zenodo.24816886).
+    sphere-assumption records: the Switching and Sol sharpness counterexamples of Proposition 1.3
+    (6 declarations), Proposition 1.4 (6 declarations), and Remark 7.1 (1 declaration). Explicitly
+    NOT compared in RegistryChallenge.lean or NOT formalized unconditionally in Lean: (a) the full
+    smooth-manifold rigidity proof of Theorem 1.1 and Corollary 1.2 (Mathlib v4.35.0 lacks
+    indefinite Lorentzian Levi-Civita connections and curvature, geodesic normal neighborhoods,
+    manifold de Rham H^1(S^3; R) = 0, 3-manifold Sard's theorem, isothermal 2D charts,
+    Killing-transport connections, and 3-manifold action classifications; the companion 44-target
+    library checks 11 conditional global deduction steps operating on continuous matrix fields
+    S3LorentzianPair and assuming both PublishedInputsS3 and S3SmoothLorentzianFoundation, plus 17
+    standalone Sections 2-6 algebraic/ODE/analytic/ergodic engines and 1 constant-pair consistency
+    witness); (b) the off-Lean geometric bridges of Propositions 1.3 and 1.4 and Remark 7.1
+    (Myers-Steenrod Lie-group discreteness of common isometries, Hurewicz/universal-coefficients/
+    Poincare-duality rational homology 3-sphere deduction, abstract quotient metric descent and
+    asphericity, and Scott 1983 non-Seifert deduction); (c) Remark 7.2 (whose constant-base warped
+    product and upstairs Heisenberg Nil calculations live in the companion 44-target library, and
+    whose zero-Euler Seifert flat-connection remark is unformalized); and (d) Conjecture 8.1, Open
+    Problem 8.2, and additional material appearing only in the background Expanded companion
+    (Hexagon 2612.00416, Zenodo 10.5281/zenodo.24816886).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -215,38 +219,29 @@ fidelity:
     packaging the paper's stabilizer/free-action/S^2 argument) and S3SmoothLorentzianFoundation
     (11 fields supplying substantial intermediate geometric conclusions from the paper, notably
     sard_and_regular_strata which is equivalent to volume C_mult = 0 and global_propagation_setup
-    which supplies the propagation alternatives in Theorem 6.4). Second, among the 26 unconditional
-    targets in RegistryChallenge.lean, exact scope precisions match the independent reader
-    crosswalk: (1) Proposition 1.3 (prop_1_3_*) proves the concrete smooth bump, profile tau,
-    direct 3D coordinate Sinjukov PDE (avoiding Bolsinov-Matveev 2011 Thm. 4 gluing), collar
-    diffeomorphisms and pullbacks, Hausdorff noncompact simply connected glued manifold with open
-    chart embeddings, chartwise C^inf non-proportional projective Lorentzian metrics, exact
-    three-chamber spectral decomposition {3} -> {2, 3} -> {2} with no global root, and vanishing of
-    every compatible triple of smooth global common Killing fields, while Lie-group discreteness of
-    the common isometry group (Myers-Steenrod) stays in the paper; (2) Proposition 1.4 (prop_1_4_*)
-    proves the explicit SL(2, Z) matrices, free SolPi1 action, universal quotient covering map,
-    compact Hausdorff quotient, infinite deck group, Hom(SolPi1, R) = 0, absence of a normal Z
-    subgroup in SolIndexTwoPi1, full orientation- and time-orientation-preserving metric invariance,
-    non-affine projective equivalence, upstairs all-initial-data geodesic completeness, and
-    vanishing of every smooth SolIndexTwoPi1-invariant common Killing field, while the rational
-    homology 3-sphere deduction (Hurewicz/universal coefficients/Poincare duality), abstract
-    quotient metric descent and asphericity, Myers-Steenrod Lie-group discreteness, and Scott
-    (1983) non-Seifert deduction stay in the paper; (3) Remark 7.1 (rem_7_1_flat_sol) proves the
-    compact Hausdorff index-two Sol quotient, deck group, absence of a normal Z subgroup,
-    invariant non-proportional flat affine pair, and upstairs completeness, while Scott's (1983)
-    non-Seifert interpretation stays in the paper; (4) Remark 7.2 (rem_7_2_warped_product) proves
-    Lorentzian signature and non-affine projective equivalence in Euclidean coordinates for a
-    constant positive-definite horizontal matrix H_0 and smooth nonconstant f > 1 (arbitrary
-    complete surfaces, periodic descent to S^1, and warped-product completeness stay in the paper),
-    rem_7_2_heisenberg_nil proves the polynomial Minkowski diffeomorphism, left-invariance, affine
-    equivalence, and completeness upstairs on R^3 (cocompact quotient descent stays in the paper),
-    and the zero-Euler Seifert remark is unformalized; (5) among the 11 Sections 3-6 cores,
-    lem_3_2_canonical_form_nonnull covers Part (1) non-nullness of a simple real eigenline (Part 3,
-    closedness of the canonical 1-form, and the no-gap corollary stay in the paper),
-    thm_6_1_gronwall_no_collision and thm_6_1_poincare_recurrence prove the scalar Gronwall and
-    finite-measure Poincare recurrence engines (singular local trajectory estimates and invariant
-    measure construction stay in the paper), and lem_6_2_L1_decay_and_attainment proves L^1 decay
-    and opposite-endpoint attainment (geometric exclusion of mixed collision stays in the paper).
+    which supplies the propagation alternatives in Theorem 6.4). The standalone Sections 2-6
+    calculation cores and Remark 7.2 coordinate calculations are likewise excluded from
+    RegistryChallenge.lean and live only in the companion 44-target library. Second, among the 13
+    unconditional Switching and Sol targets in RegistryChallenge.lean, exact scope precisions match
+    the independent reader crosswalk: (1) Proposition 1.3 (prop_1_3_*) proves the concrete smooth
+    bump, profile tau, direct 3D coordinate Sinjukov PDE (avoiding Bolsinov-Matveev 2011 Thm. 4
+    gluing), collar diffeomorphisms and pullbacks, Hausdorff noncompact simply connected glued
+    manifold with open chart embeddings, chartwise C^inf non-proportional projective Lorentzian
+    metrics, exact three-chamber spectral decomposition {3} -> {2, 3} -> {2} with no global root,
+    and vanishing of every compatible triple of smooth global common Killing fields, while
+    Lie-group discreteness of the common isometry group (Myers-Steenrod) stays in the paper; (2)
+    Proposition 1.4 (prop_1_4_*) proves the explicit SL(2, Z) matrices, free SolPi1 action,
+    universal quotient covering map, compact Hausdorff quotient, infinite deck group,
+    Hom(SolPi1, R) = 0, absence of a normal Z subgroup in SolIndexTwoPi1, full orientation- and
+    time-orientation-preserving metric invariance, non-affine projective equivalence, upstairs
+    all-initial-data geodesic completeness, and vanishing of every smooth SolIndexTwoPi1-invariant
+    common Killing field, while the rational homology 3-sphere deduction (Hurewicz/universal
+    coefficients/Poincare duality), abstract quotient metric descent and asphericity,
+    Myers-Steenrod Lie-group discreteness, and Scott (1983) non-Seifert deduction stay in the
+    paper; and (3) Remark 7.1 (rem_7_1_flat_sol) proves the compact Hausdorff index-two Sol
+    quotient, deck group, absence of a normal Z subgroup, invariant non-proportional flat affine
+    pair, and upstairs completeness, while Scott's (1983) non-Seifert interpretation stays in the
+    paper.
 review:
   status: agent-reviewed
   reviewers:
@@ -265,69 +260,14 @@ review:
     full kernel_replay.sh (27/27 declaration-bearing modules replayed by leanchecker, 53,005-record
     export accepted by all 6 bundled export checkers and standalone nanoda 0.4.32), and 3-mode
     44-target lake comparator (standard, 6-kernel --paranoid, external nanoda 0.4.32, and negative
-    changed-conclusion control). For this pure Apache-2.0 palomar/v2.01 snapshot, an independent
+    changed-conclusion control). For this pure Apache-2.0 palomar/v2.02 snapshot, an independent
     verifier confirmed byte-identity of lean/BurnsMatveev/ and comparator/, verified check.sh and
     local Palomar prepare with zero issues, verified zero license or hygiene leaks and sole author
-    metadata, and verified the 26-target RegistryChallenge/RegistrySolution comparator (standard,
+    metadata, and verified the 13-target RegistryChallenge/RegistrySolution comparator (standard,
     external nanoda 0.4.32, 6-kernel --paranoid, and negative changed-statement control).
 alignment:
   namespace: BurnsMatveevRegistry
   statements:
-  - source: Lemma 3.1 (lem:no-affine, linear-algebra core) Simple non-null eigenline or tied rank-1 nilpotent K^2 = 0
-    lean: BurnsMatveevRegistry.lem_3_1_no_affine_linalg
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional pointwise Lorentzian (-, +, +) matrix alternative from Lean's three standard axioms alone.
-  - source: Lemma 3.2 (lem:canonical-form, Part 1) Algebraically simple real eigenvalue has non-null eigenline
-    lean: BurnsMatveevRegistry.lem_3_2_canonical_form_nonnull
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional pointwise Part (1) non-nullness step; Part (3), closedness of the canonical 1-form, and the no-gap corollary remain in the paper.
-  - source: Theorem 4.1 (Step 1 ODE) Bounded global solution of s'(t) = 2 - 2 k s(t) forces k != 0 and s = 1/k
-    lean: BurnsMatveevRegistry.thm_4_1_indef_ode
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional standalone ODE calculation from Lean's three standard axioms alone.
-  - source: Theorem 4.1 (Step 2 bound) Traceless real-spectrum 3x3 matrix satisfies (det N)^2 <= (1/54) (tr N^2)^3
-    lean: BurnsMatveevRegistry.thm_4_1_triple_bound
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional standalone matrix inequality from Lean's three standard axioms alone.
-  - source: Theorem 4.1 (Step 2 Cayley-Hamilton) 3D adjugate identity adj(A) = A^2 - (tr A) A + sigma_2(A) I
-    lean: BurnsMatveevRegistry.thm_4_1_cayley_hamilton_adj
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional standalone 3x3 matrix identity from Lean's three standard axioms alone.
-  - source: Lemma 5.1 (collar ODE) (a - c) G' = a' G with a != c on (r_1, r_2) forces G = k (a - c)
-    lean: BurnsMatveevRegistry.lem_5_1_collar_ode
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional standalone ODE calculation from Lean's three standard axioms alone.
-  - source: Theorem 5.2 (2-active quartic division) (beta^2 + P - Q)^2 = 4 beta^2 P yields P = gamma^2 and Q = (beta - gamma)^2
-    lean: BurnsMatveevRegistry.thm_5_2_quartic_division
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional standalone pointwise algebraic calculation from Lean's three standard axioms alone.
-  - source: Theorem 5.2 (Case 2 axis obstruction) Lorentzian axis matrix [[0, lam_0], [-lam_0, 0]] has no real eigenvalues for lam_0 != 0
-    lean: BurnsMatveevRegistry.thm_5_2_axis_nonreal
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional standalone pointwise matrix calculation from Lean's three standard axioms alone.
-  - source: Theorem 6.1 (Step 1 Gronwall) |x'(t)| <= C |x(t) - x_0| with x(0) != x_0 prevents finite-time collision
-    lean: BurnsMatveevRegistry.thm_6_1_gronwall_no_collision
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional scalar ODE estimate; geometric singular local trajectory estimate remains in the paper.
-  - source: Theorem 6.1 (Step 4 Poincare recurrence) Measure-preserving map on finite-measure second-countable space has recurrent point
-    lean: BurnsMatveevRegistry.thm_6_1_poincare_recurrence
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional recurrence engine via Mathlib MeasurePreserving.conservative; construction of the finite invariant measure remains in the paper.
-  - source: Lemma 6.2 (L^1 decay and attainment) T - d in L^1(R) with |T'| <= M implies lim_{s -> +-inf} T(s) = d and finite attainment of opposite endpoint
-    lean: BurnsMatveevRegistry.lem_6_2_L1_decay_and_attainment
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional analytic decay and attainment core; geometric exclusion of a mixed collision with the sole constant as spectator remains in the paper.
   - source: Proposition 1.3 (flat bump) One-sided bump b(v) = exp(-1/v^2) (v < 0), 0 (v >= 0) is C^inf on R
     lean: BurnsMatveevRegistry.prop_1_3_flatBump_smooth
     module: RegistryChallenge
@@ -393,13 +333,3 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: Unconditional proof; Scott (1983) non-Seifert interpretation remains in the paper.
-  - source: Remark 7.2 (warped product) Coordinate warped product pair for constant positive-definite H_0 and smooth nonconstant f > 1 is Lorentzian and non-affinely projectively equivalent
-    lean: BurnsMatveevRegistry.rem_7_2_warped_product
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional coordinate calculation for constant H_0 on R^3; arbitrary complete surfaces, periodic descent to S^1, and warped-product completeness remain in the paper.
-  - source: Remark 7.2 (Heisenberg Nil) Polynomial Minkowski diffeomorphism, left-invariance, non-proportional affine equivalence, and upstairs completeness on R^3
-    lean: BurnsMatveevRegistry.rem_7_2_heisenberg_nil
-    module: RegistryChallenge
-    status: proved
-    note: Unconditional upstairs proof on R^3; cocompact quotient descent and the separate zero-Euler Seifert remark remain in the paper.
