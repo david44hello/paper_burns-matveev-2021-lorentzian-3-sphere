@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 14:31:35 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `91fa42b0e5f21e4d1f7e185a46ef8bc3175a862e3f061f8f6bdb51d5c699d994`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 14:31:32 UTC** (signed by DigiCert, serial `0xF74E2A64F73F647B09C552262F2BC100`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 14:31 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981317 at 2026-12-23 15:06:02 UTC** (block hash `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `91fa42b0e5f21e4d1f7e185a46ef8bc3175a862e3f061f8f6bdb51d5c699d994`) at **`2026-12-23 14:31:32 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer_v3.pdf.tsr` certifies `Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer_v3.pdf` (SHA-256 `f5b37e5a5d114a929649a7dff44f9a6413006e87eb32c9bdf135a04a6e922636`) at **`2026-12-23 14:31:32 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `91fa42b0e5f21e4d1f7e185a46ef8bc3175a862e3f061f8f6bdb51d5c699d994`) — **Pending Bitcoin confirmation — submitted 2026-12-23 14:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer_v3.pdf.ots` certifies `Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer_v3.pdf` (SHA-256 `f5b37e5a5d114a929649a7dff44f9a6413006e87eb32c9bdf135a04a6e922636`) — **Pending Bitcoin confirmation — submitted 2026-12-23 14:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `91fa42b0e5f21e4d1f7e185a46ef8bc3175a862e3f061f8f6bdb51d5c699d994`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
+- **OpenTimestamps (`.ots`):** `Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer_v3.pdf.ots` certifies `Goel_expanded_version_burns_matveev_2021_lorentzian_3_sphere_problem_negative_answer_v3.pdf` (SHA-256 `f5b37e5a5d114a929649a7dff44f9a6413006e87eb32c9bdf135a04a6e922636`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25568117
