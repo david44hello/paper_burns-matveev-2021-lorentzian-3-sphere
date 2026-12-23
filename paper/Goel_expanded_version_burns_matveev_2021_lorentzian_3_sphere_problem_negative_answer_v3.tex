@@ -10,9 +10,9 @@
 \renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}{\normalfont\Large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}}
 \makeatother
 \hypersetup{
-  pdftitle={The Burns-Matveev (2021) Lorentzian 3-sphere problem has a negative answer},
+  pdftitle={Expanded Version of "The Burns-Matveev (2021) Lorentzian 3-sphere problem has a negative answer"},
   pdfauthor={Dave Goel},
-  pdfkeywords={projectively equivalent metrics, geodesically equivalent metrics, Lorentzian 3-manifolds, 3-sphere, Burns-Matveev Question 12.0.5, Benenti tensor}
+  pdfkeywords={projectively equivalent metrics, geodesically equivalent metrics, Lorentzian 3-manifolds, 3-sphere, Burns-Matveev Question 12.0.5, Benenti tensor, Sol manifolds}
 }
 
 \theoremstyle{plain}
@@ -48,9 +48,9 @@
 \newcommand{\dvol}{d\mathrm{vol}}
 \newcommand{\meas}{\operatorname{meas}}
 \newcommand{\Lie}{\mathcal{L}}
-\newcommand{\catalogueref}{Rem.~\ref{rem:other-closed}; \cite[Sec.~8]{G}}
-\newcommand{\solref}{Rem.~\ref{rem:bm11-conj}}
-\newcommand{\extrafamily}{}
+\newcommand{\catalogueref}{Sec.~\ref{sec:catalogue}}
+\newcommand{\solref}{Sec.~\ref{sec:catalogue}}
+\newcommand{\extrafamily}{; $\mathbb{RP}^3\#\mathbb{RP}^3$ (Sec.~\ref{sec:catalogue})}
 
 \raggedbottom
 \emergencystretch=3em
@@ -58,21 +58,32 @@
 \renewcommand{\bottomfraction}{0.80}
 \renewcommand{\textfraction}{0.12}
 \renewcommand{\floatpagefraction}{0.75}
-\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
 
-\title{The Burns--Matveev (2021) Lorentzian 3-sphere problem\\ has a negative answer}
+\title{\vspace{-42pt}Expanded Version of ``The Burns--Matveev (2021) Lorentzian\\ 3-sphere problem has a negative answer''}
 \author{Dave Goel}
-\date{\small First version: December 3, 2026. This version: December 6, 2026.}
+\date{\small \href{https://doi.org/10.5281/zenodo.24816887}{December 3, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/YEDTH.YLMJS}{mathpreprints.org/YEDTH.YLMJS}}
 
+\usepackage{xurl}
 \begin{document}
 \maketitle
 
+\begin{center}
+\small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Gfocused}: \url{https://hexagonmath.org/2612.00415}
+\end{center}
+\vspace{4pt}
+
 \begin{abstract}
-Two pseudo-Riemannian metrics on the same smooth manifold are \emph{projectively} (or \emph{geodesically}) \emph{equivalent} if they share the same unparametrized geodesics. In Riemannian geometry, the \mbox{$3$-sphere} and all lens spaces admit abundant non-proportional projectively equivalent metrics. In \emph{Open Problems and Questions about Geodesics} (2021), Burns and Matveev posed as the simplest global test problem in indefinite signature whether the $3$-sphere admits two non-proportional projectively equivalent Lorentzian metrics (Question~12.0.5). We answer this question in the negative: any two smooth ($C^\infty$) projectively equivalent Lorentzian metrics on the $3$-sphere must be constant multiples of one another, with no analyticity, completeness, symmetry, or genericity assumptions. By passage to the universal cover, the same rigidity holds on every closed smooth $3$-manifold with finite fundamental group, including all lens spaces, prism manifolds, and the Poincar\'e homology sphere. Explicit smooth counterexamples with discrete common isometry group---on a simply connected noncompact $3$-manifold and on a closed, orientable, time-orientable, geodesically complete rational homology $3$-sphere---show that both compactness and finiteness of the fundamental group are necessary.\footnotemark[1] Lean verifies parts of the rigidity proof and the explicit counterexample calculations.\footnotemark[2]
+Two pseudo-Riemannian metrics on the same smooth manifold are \emph{projectively} (or \emph{geodesically}) \emph{equivalent} if they share the same unparametrized geodesics. In Riemannian geometry, the \mbox{$3$-sphere} and all lens spaces admit abundant non-proportional projectively equivalent metrics. In \emph{Open Problems and Questions about Geodesics} (2021), Burns and Matveev posed as the simplest global test problem in indefinite signature whether the $3$-sphere admits two non-proportional projectively equivalent Lorentzian metrics (Question~12.0.5). We answer this question in the negative: any two smooth ($C^\infty$) projectively equivalent Lorentzian metrics on the $3$-sphere---and hence, via the universal cover, on every closed smooth $3$-manifold with finite fundamental group---must be constant multiples of one another, with no analyticity, completeness, symmetry, or genericity assumptions. Explicit smooth counterexamples with discrete common isometry group (a simply connected noncompact $3$-manifold and a closed, orientable, time-orientable, geodesically complete rational homology $3$-sphere) show that both compactness and finiteness of the fundamental group are necessary. Beyond the focused article~\cite{Gfocused}, this expanded edition adds a six-family catalogue of flexible closed Lorentzian $3$-manifolds, full line-by-line worked calculations, and self-contained $3$-dimensional alternative proofs.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{\raggedright Expanded version, with further results~\cite{G}: \url{https://hexagonmath.org/2612.00416}}
-\footnotetext[2]{\raggedright Lean~4 checks the deductions in Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1} given published inputs and intermediate geometric conclusions assumed from the paper, and proves the coordinate constructions, geodesic completeness, and vanishing of common Killing fields in Propositions~\ref{prop:noncompact} and~\ref{prop:sol-sharp} from Lean's three standard axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}, with Propositions~\ref{prop:noncompact} and~\ref{prop:sol-sharp} and Remark~\ref{rem:bm11-conj} registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000033&version=1}); Lean source: \url{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/v2.00/lean}}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-04, 07:11 UTC} --- v1.05: \href{https://doi.org/10.5281/zenodo.24816887}{doi:10.5281/zenodo.24816887} (latest \href{https://doi.org/10.5281/zenodo.24816886}{24816886}) $\cdot$ \href{https://hexagonmath.org/2612.00416}{Hexagon 2612.00416}
+\item \textbf{2026-12-06, 13:10 UTC} --- v2.01: \href{https://doi.org/10.5281/zenodo.24889895}{doi:10.5281/zenodo.24889895} $\cdot$ \href{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/v2.01}{GitHub v2.01}
+\item \textbf{2026-12-23, 14:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25568117}{doi:10.5281/zenodo.25568117} $\cdot$ \href{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/expanded-v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/v2.03/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-06-000033} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000033&version=1} registers 13 selected statements, for Propositions 1.3 and 1.4 and a flat pair on the double cover N in Section 7, on tag \url{https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/v2.03/lean} ). 33 of 44 checked statements are proved unconditionally (the formulas, parts of the topology, and absence of common Killing fields for Propositions~1.3 and~1.4, geodesic completeness of the lifted metrics for Proposition~1.4, coordinate versions of two examples in Section~8, the warped one for flat Riemannian surfaces and without completeness, the lift of a flat pair on the double cover $N$ in Section~7, a consistency example, and algebraic, analytic, and topological steps of Sections~2--6, in part for abstract data whose properties this paper proves by hand), and 11 (abstract versions of Theorem~1.1, Corollary~1.2, and nine results of~Sections~3--6) are proved from cited results~\cite{BM11,BM15,Fr20,MM10,MT07,Ra68} and geometric steps that this paper proves by hand, among them the main steps of~Sections~3--6, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1, Corollary~1.2, Propositions~1.3, 1.4, and~8.1, Remark~8.2, and the numbered results of~Sections~2--6 are not formalized as stated.}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
@@ -81,34 +92,26 @@ We resolve Question~12.0.5 of Burns and Matveev~\cite{BuM21} in the negative: on
 
 \begin{figure}[p]
 \centering
-\input{figures/fig1_focused_v201}
-\caption{Visual summary of our four main results against prior literature: (a) tangent-plane unit contours on $S^3$ contrasting a Riemannian projective pullback (circle vs.\ ellipse) with Lorentzian rigidity (homothetic hyperbolas, $\bar{g}=c\,g$, Theorem~\ref{thm:main}); (b) finite-$\pi_1$ covering rigidity (Corollary~\ref{cor:finite-pi1}) versus four shared geodesics with distinct null slopes on our $b_1 = 0$ $\mathrm{Sol}$ semi-bundle (Proposition~\ref{prop:sol-sharp}); and (c) compact $S^3$ global-root rigidity versus noncompact chamber-root switching $\{3\}\to\{2,3\}\to\{2\}$ across connected components (chambers) of the simple-spectrum locus (Proposition~\ref{prop:noncompact}). Here~\cite[Cor.~1.13*]{BM15} refers to \texttt{arXiv:1301.2492v2} (Corollary~1.12 in the accepted manuscript).}
+\input{figures/fig1_expanded_v201}
+\caption{Visual summary of this expanded edition against prior literature: (a) tangent-plane unit contours on $S^3$ contrasting a Riemannian projective pullback with Lorentzian rigidity ($\bar{g}=c\,g$, Theorem~\ref{thm:main}; Appendices~\ref{app:work}--\ref{app:alt}); (b) finite-$\pi_1$ covering rigidity (Corollary~\ref{cor:finite-pi1}) versus four shared geodesics on our $b_1 = 0$ $\mathrm{Sol}$ semi-bundle (Proposition~\ref{prop:sol-sharp}, ruling out~\cite[p.~4096]{BM11}) and five further closed families (Section~\ref{sec:catalogue}); and (c) compact $S^3$ global-root rigidity versus noncompact chamber-root switching across connected components (chambers) of the simple-spectrum locus (Proposition~\ref{prop:noncompact}). Here~\cite[Cor.~1.13*]{BM15} refers to \texttt{arXiv:1301.2492v2} (Corollary~1.12 in the accepted manuscript).}
 \label{fig:tldr}
 \end{figure}
 
-Recall that two pseudo-Riemannian metrics $g$ and $\bar{g}$ on a smooth manifold $M$ are \emph{projectively} (or \emph{geodesically}) \emph{equivalent} when they have the same unparametrized geodesics. Understanding the freedom in reconstructing a metric from its unparametrized geodesics is a classical theme going back to Lagrange, Beltrami, Dini, Levi-Civita~\cite{LC1896}, and Weyl; in general relativity, unparametrized geodesics describe the trajectories of freely falling test particles, so projective equivalence asks whether particle paths determine a spacetime metric up to constant rescaling. A central tool is the \emph{Benenti--Sinjukov tensor}~$L$ (defined in equation~\eqref{eq:L-def} of Section~\ref{sec:prelim}), a $g$-self-adjoint $(1,1)$-tensor measuring $\bar{g}$ against~$g$; $L$ is a constant multiple of the identity precisely when the metrics are proportional. Locally, around regular points where the Jordan type of~$L$ is locally constant, projectively equivalent metrics were classified in Riemannian signature by Levi-Civita~\cite{LC1896} and in arbitrary signature by Bolsinov and Matveev~\cite{BM11,BM15}. Globally, in Riemannian dimension~$3$, Matveev~\cite{Mat02,Mat03} classified the underlying topologies: a closed connected orientable $3$-manifold admits two non-proportional projectively equivalent Riemannian metrics if and only if it is a lens space (including $S^3$ itself, where Beltrami projective maps of the round metric and ellipsoids with distinct semi-axes give rich families) or a Seifert fibered space with zero Euler number.
+Recall that two pseudo-Riemannian metrics $g$ and $\bar{g}$ on a smooth manifold $M$ are \emph{projectively} (or \emph{geodesically}) \emph{equivalent} when they have the same unparametrized geodesics. Reconstructing a metric from its unparametrized geodesics is a classical theme going back to Lagrange, Beltrami, Dini, Levi-Civita~\cite{LC1896}, and Weyl; in general relativity, unparametrized geodesics represent the worldlines of freely falling test particles. Locally, around regular points where the Jordan type of the \emph{Benenti--Sinjukov tensor}~$L$ (defined in equation~\eqref{eq:L-def} of Section~\ref{sec:prelim}, a $g$-self-adjoint $(1,1)$-tensor that is a constant multiple of the identity precisely when the metrics are proportional) is locally constant, projectively equivalent metrics were classified in Riemannian signature by Levi-Civita~\cite{LC1896} and in arbitrary signature by Bolsinov and Matveev~\cite{BM11,BM15}. Globally, in Riemannian dimension~$3$, Matveev~\cite{Mat02,Mat03} proved that a closed connected orientable $3$-manifold admits two non-proportional projectively equivalent Riemannian metrics if and only if it is a lens space (including $S^3$, where Beltrami projective maps of the round sphere and ellipsoids with distinct semi-axes yield non-proportional families) or a Seifert fibered space with zero Euler number.
 
-In indefinite signature, however, variational methods fail, null vectors break positive-definiteness, and the Benenti--Sinjukov endomorphism can develop non-diagonalizable real Jordan blocks and flat-bump eigenvalue switching at singular points. In their survey \emph{Open Problems and Questions about Geodesics}~\cite{BuM21},\footnote{Growing out of the 2010 Chern Institute workshop on geodesics; this question first appeared in the September 2014 preprint revision \texttt{arXiv:1308.5417v2}, p.~29, as Question~12.0.6 for indefinite signature, and as Question~12.0.5 on p.~35 of \texttt{arXiv:1308.5417v3} and in the 2021 journal volume.} Burns and Matveev observed that ``if the metrics have arbitrary signature, virtually nothing is known'' globally, and posed the $3$-sphere as the simplest test case~\cite[Question~12.0.5]{BuM21}:
+In Lorentzian signature, variational methods break down, null directions disrupt definiteness, and the Benenti--Sinjukov endomorphism can exhibit real Jordan blocks ($J_2$, $J_3$) and flat-bump eigenvalue switching. In their survey \emph{Open Problems and Questions about Geodesics}~\cite{BuM21},\footnote{Growing out of the 2010 Chern Institute workshop on geodesics; this question first appeared in the September 2014 preprint revision \texttt{arXiv:1308.5417v2}, p.~29, as Question~12.0.6 for indefinite signature, and as Question~12.0.5 on p.~35 of \texttt{arXiv:1308.5417v3} and in the 2021 journal volume.} Burns and Matveev wrote that ``if the metrics have arbitrary signature, virtually nothing is known'' globally, and posed the $3$-sphere as the simplest test case~\cite[Question~12.0.5]{BuM21}:
 \begin{quote}
 \emph{Can a $3$-dimensional sphere admit two non-proportional projectively equivalent metrics of Lorentzian signature?}
 \end{quote}
-Prior to the present paper, rigidity was known for a $C^2$-generic metric in arbitrary signature (Kruglikov and Matveev~\cite[Corollary~3]{KM16}, recalled directly before Question~12.0.5 in~\cite{BuM21}) and for pairs of metrics that are both left-invariant on $S^3 \cong \mathrm{SU}(2)$ (Bokan, \v{S}ukilovi\'c, and Vukmirovi\'c~\cite[Theorem~3.1]{BSV19}). Moreover, on $S^3$, a nonreal eigenvalue of the Benenti tensor of a hypothetical pair was already excluded by Bolsinov and Matveev~\cite[Corollary~1.13 in \texttt{arXiv:1301.2492v2}; Corollary~1.12 in the accepted manuscript]{BM15}, who showed that a nonreal eigenvalue forces a closed $3$-manifold to be finitely covered by $T^3$. The entire nongeneric smooth real-spectrum regime on $S^3$ remained open (Figure~\ref{fig:tldr}).
-
-Our main theorem settles Burns--Matveev Question~12.0.5 unconditionally in $C^\infty$, demonstrating a complete signature reversal between Riemannian and Lorentzian geometry on $S^3$.
+Three special regimes were previously settled: (i) in any signature, a $C^2$-generic metric admits no non-proportional projectively equivalent mate (Kruglikov and Matveev~\cite[Corollary~3]{KM16}, recalled directly before Question~12.0.5 in~\cite{BuM21}); (ii) no two non-proportional \emph{simultaneously left-invariant} metrics of any signature on $S^3 \cong \mathrm{SU}(2)$ are projectively equivalent (Bokan, \v{S}ukilovi\'c, and Vukmirovi\'c~\cite[Theorem~3.1]{BSV19}); and (iii) if the Benenti tensor of a pair on a closed $3$-manifold has a \emph{nonreal} eigenvalue at even one point, then the manifold is finitely covered by $T^3$ (Bolsinov and Matveev~\cite[Corollary~1.13 in \texttt{arXiv:1301.2492v2}; Corollary~1.12 in the accepted manuscript]{BM15}), excluding nonreal eigenvalues on $S^3$. The entire nongeneric smooth real-spectrum regime on $S^3$ remained open (Figure~\ref{fig:tldr}).
 
 \begin{theorem}[Negative answer to Burns--Matveev Question~12.0.5]\label{thm:main}
 Let $g$ and $\bar{g}$ be two smooth ($C^\infty$) Lorentzian metrics on the $3$-sphere $S^3$ that are projectively equivalent. Then $\bar{g} = c\,g$ for a nonzero real constant $c$.
 \end{theorem}
 
-No assumption of real-analyticity, geodesic completeness, continuous symmetry, or generic eigenvalue structure is made in Theorem~\ref{thm:main}. Pulling back a projectively equivalent pair to the compact universal cover immediately extends rigidity to every closed $3$-manifold with finite fundamental group.
-
 \begin{corollary}[Finite fundamental group]\label{cor:finite-pi1}
 Let $M$ be a closed connected smooth $3$-manifold with finite fundamental group (that is, $S^3$, any lens space $L(p,q)$, any prism manifold, or any other spherical space form such as the Poincar\'e homology sphere). If $g$ and $\bar{g}$ are smooth projectively equivalent Lorentzian metrics on $M$, then $\bar{g} = c\,g$ for a nonzero real constant $c$.
 \end{corollary}
-
-In particular, while every lens space admits abundant non-proportional projectively equivalent Riemannian metrics~\cite{Mat02,Mat03}, none admits a non-proportional smooth Lorentzian pair.
-
-Both global hypotheses of Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1}---compactness of the manifold and finiteness of its fundamental group---are essential. The next two propositions exhibit explicit smooth counterexamples on each side of the boundary (Table~\ref{tab:compare}).
 
 \begin{proposition}[Sharpness: compactness is essential]\label{prop:noncompact}
 There exists a smooth, simply connected, noncompact $3$-manifold $M$ admitting two non-proportional smooth projectively equivalent Lorentzian metrics $g$ and $\bar{g}$ whose Benenti tensor has real spectrum everywhere, whose common isometry group is discrete, and for which no real constant is an eigenvalue everywhere on $M$; explicitly, the constant-eigenvalue sets of the three simple-spectrum chambers switch as $\{3\} \to \{2,3\} \to \{2\}$.
@@ -118,10 +121,12 @@ There exists a smooth, simply connected, noncompact $3$-manifold $M$ admitting t
 There exists a closed, orientable, time-orientable, aspherical rational homology $3$-sphere $M$ (a $\mathrm{Sol}$ torus semi-bundle with $b_1(M) = 0$ and infinite fundamental group) admitting two non-affinely projectively equivalent, geodesically complete smooth Lorentzian metrics $g$ and $\bar{g}$ whose common isometry group is discrete.
 \end{proposition}
 
+Table~\ref{tab:compare} summarizes these results alongside the best previously established bounds.
+
 \begin{table}[ht]
 \centering
 \small
-\caption{Main results of this paper compared with the best earlier results on the same questions.}\label{tab:compare}
+\caption{Main results of this expanded edition compared with earlier results on the same questions.}\label{tab:compare}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}@{\hspace{0.04\textwidth}}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
 \toprule
 Best result before this paper & New result\\
@@ -133,30 +138,30 @@ Open in general smooth Lorentzian signature for all closed $3$-manifolds with fi
 & Every closed smooth $3$-manifold with finite $\pi_1$ is Lorentzian projectively rigid (Corollary~\ref{cor:finite-pi1}).\\
 \addlinespace
 Non-proportional Lorentzian pairs already existed locally on simply connected open balls~\cite{BM15} (even with real spectrum, discrete symmetry, and no global constant eigenvalue); however, the exact role of compactness in preventing constant-eigenvalue switching across singular seams had not been exhibited.
-& Explicit simply connected noncompact manifold $(M,g,\bar{g})$ with real spectrum, discrete common isometry group, and flat-bump Jordan switching $\{3\}\to\{2,3\}\to\{2\}$ across seams, showing compactness is needed for Theorem~\ref{thm:global-const} (Proposition~\ref{prop:noncompact}).\\
+& Explicit simply connected noncompact manifold $(M,g,\bar{g})$ with real spectrum, discrete common isometry group, and flat-bump Jordan switching $\{3\}\to\{2,3\}\to\{2\}$ across seams, showing compactness is needed for Theorem~\ref{thm:global-const} (Proposition~\ref{prop:noncompact}, worked check in Appendix~\ref{app:work}).\\
 \addlinespace
-Unclear whether vanishing first Betti number ($b_1 = 0$), even with completeness and time-orientability, suffices for Lorentzian projective rigidity on closed $3$-manifolds.
-& Explicit closed, orientable, time-orientable, complete $\mathrm{Sol}$ torus semi-bundle ($b_1 = 0$, $|\pi_1|=\infty$, discrete common symmetry) with a non-affinely projectively equivalent Lorentzian pair (Proposition~\ref{prop:sol-sharp}).\\
+Unclear whether $b_1 = 0$ (with completeness and time-orientability) forces Lorentzian projective rigidity; a separate conjecture~\cite[p.~4096]{BM11} predicted zero-Euler Seifert topology for any closed $3$-manifold carrying a non-proportional geodesically equivalent pair with at least one complete metric and at least one Lorentzian metric (Remark~\ref{rem:bm11-conj}).
+& Explicit closed, orientable, time-orientable, complete $\mathrm{Sol}$ semi-bundle ($b_1=0$, discrete common symmetry) with a non-affinely projectively equivalent Lorentzian pair (Proposition~\ref{prop:sol-sharp}) plus explicit closed catalogue (Section~\ref{sec:catalogue}).\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection*{Proof overview and organization}
-Assuming for contradiction that $S^3$ carries a non-proportional smooth projectively equivalent Lorentzian pair $(g,\bar{g})$, its Benenti--Sinjukov tensor $L$ solves the linear compatibility equation~\eqref{eq:sinjukov} with real eigenvalues $\lambda_1(x) \le \lambda_2(x) \le \lambda_3(x)$ everywhere by~\cite[Corollary~1.13 in \texttt{arXiv:1301.2492v2}]{BM15}. The proof drives a global contradiction between two opposing mechanisms (Figure~\ref{fig:arch}):
+\subsection*{Proof architecture and what this expanded edition adds}
+The proof of Theorem~\ref{thm:main} (Sections~\ref{sec:prelim}--\ref{sec:propagation}, matching the focused article~\cite{Gfocused}) drives a global contradiction between two tracks summarized in Figure~\ref{fig:arch}: Track~I proves that multiple eigenvalues have measure zero, chamber recurrence forces a constant root on each simple chamber, and compactness propagates a single constant root $c_*$ globally on $S^3$; Track~II prolongs any global constant root to a nontrivial Killing field and rules out all effective isometric $T^2$- and $S^1$-actions on $S^3$. Beyond the focused edition, this document provides:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-\item \emph{Existence of a global constant eigenvalue (Sections~\ref{sec:measure-zero} and~\ref{sec:propagation}).} We first prove that the set $C_{\mathrm{mult}}$ of real numbers attained as a multiple eigenvalue of $L$ anywhere on $S^3$ has Lebesgue measure zero (Theorem~\ref{thm:measure-zero}), handling nontriple indefinite $2$-blocks via completeness of a null gradient flow on compact fibers and $J_3$ triple points via multiplicity transport and a pointwise derivative identity (Lemma~\ref{lem:j3-identity}). It follows that the simple-spectrum locus $U_{\mathrm{sim}}$ is nonempty (Corollary~\ref{cor:simple-nonempty}). On every connected component (chamber) $C \subset U_{\mathrm{sim}}$, a normalized timelike canonical flow is complete and preserves a spectral measure on $C$ that has finite mass on every invariant region where both spatial eigenvalues stay a fixed positive distance from the time-profile range; Poincar\'e recurrence forces at least one eigenvalue of $L$ to be constant throughout $C$ (Theorem~\ref{thm:chamber-const}). Finite-volume persistence rules out mixed collisions at which a chamber's sole constant acts as spectator (Lemma~\ref{lem:no-spectator-mixed}), allowing us to assemble a continuous global eigenvalue selector $E \colon S^3 \to \R$ whose image has measure zero. Connectedness of $S^3$ forces $E \equiv c_*$ to be globally constant (Theorem~\ref{thm:global-const}).
-\item \emph{Exclusion of any global constant eigenvalue (Section~\ref{sec:no-global}).} Conversely, if $\det(L - c_* I) \equiv 0$ on $S^3$, then the adjugate quadratic Killing tensor $Q_{c_*}$ has rank at most~$1$ everywhere. Global rank-$\le 1$ shifts $L - c_* I$ are excluded by a prolonged concircular bundle argument (Lemma~\ref{lem:no-rank1}); otherwise, a globally parallel signed-square Killing prolongation of $Q_{c_*}$ produces a nontrivial global Killing field on $S^3$ (Theorem~\ref{thm:no-global-const}). By Frances's compactness theorem~\cite[Theorem~A]{Fr20}, $\Isom(S^3, g)$ is compact, so the closure of this Killing flow is a positive-dimensional compact torus and therefore contains a circle subgroup acting effectively by isometries. Using Raymond's classification~\cite{Ra68} of smooth $S^1$- and $T^2$-actions on $S^3$, we rule out isometric $T^2$-actions (Lemma~\ref{lem:no-T2}) and all isometric $S^1$-actions (Theorem~\ref{thm:no-S1}) via Levi-Civita separation, quartic division with Killing transport, a closed $1$-form cutoff upstairs on $S^3$ in the locally free case, and a geodesic-integral sign obstruction on the quotient disk $D^2$ in the fixed-circle case.
+\item \emph{Section~\ref{sec:catalogue}:} Six explicit constructions of flexible closed Lorentzian $3$-manifolds (products $\Sigma_g \times S^1$, $S^2 \times S^1$, $T^3$; zero-Euler Seifert spaces; complete $\mathrm{Sol}$ torus bundles; the $\mathrm{Sol}$ semi-bundle of Proposition~\ref{prop:sol-sharp}; integral Heisenberg $\mathrm{Nil}$ manifolds; and a non-time-orientable $\mathbb{RP}^3 \# \mathbb{RP}^3$ rational homology $3$-sphere), together with a precise diagnosis of which step of the $S^3$ proof fails on each family.
+\item \emph{Appendix~\ref{app:work}:} Full line-by-line tensor, ODE, curvature-prolongation, quotient-Koszul, boundary-parity, and collar-pullback calculations supporting Sections~\ref{sec:lemmas}--\ref{sec:sharpness}.
+\item \emph{Appendix~\ref{app:alt}:} Self-contained $3$-dimensional alternative proofs of the published inputs \textbf{(P1)} and \textbf{(P3)}, an alternative direct covariant proof of $\Lie_K L = 0$ (dispensing with \textbf{(P4)}, Lemma~\ref{lem:no-T2}, and quartic division once a global constant root is proved), and technical remarks addressing six subtle smooth-category questions.
 \end{enumerate}
 
-\begin{figure}[ht]
+\begin{figure}[t]
 \centering
 \input{figures/fig2_v200}
-\caption{Proof-by-contradiction pipeline for Theorem~\ref{thm:main}. Track~I (left, solid blue) establishes a global constant eigenvalue $c_*$ on $S^3$ through measure-zero multiple values, chamber recurrence, and global propagation; Track~II (right, double gray) rules out every global constant eigenvalue through Killing prolongation and exclusion of isometric $T^2$- and $S^1$-actions on $S^3$.}
+\caption{Proof-by-contradiction pipeline for Theorem~\ref{thm:main}. Track~I (left, solid blue) establishes a global constant eigenvalue $c_*$ on $S^3$; Track~II (right, double gray) rules out every global constant eigenvalue via Killing prolongation and exclusion of isometric $T^2$- and $S^1$-actions on $S^3$.}
 \label{fig:arch}
 \end{figure}
 
-Section~\ref{sec:prelim} records the Benenti--Sinjukov reduction, the identity principle for polynomial geodesic integrals, and the six published inputs \textbf{(P1)}--\textbf{(P6)} under their exact smooth hypotheses. Section~\ref{sec:lemmas} proves five local and elementary global lemmas. Sections~\ref{sec:measure-zero}, \ref{sec:no-global}, and~\ref{sec:propagation} establish the main pillars and complete the proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1}. Section~\ref{sec:sharpness} proves Propositions~\ref{prop:noncompact} and~\ref{prop:sol-sharp}, and Section~\ref{sec:discussion} discusses open problems and conjectures. Further worked tensor calculations (\cite[Appendix~A]{G}), self-contained alternative derivations (\cite[Appendix~B]{G}), and explicit constructions of flexible closed Lorentzian $3$-manifolds (\cite[Section~8]{G}) appear in the expanded version~\cite{G}.
-
+\clearpage
 \section{Preliminaries, Benenti--Sinjukov Setup, and Published Inputs}\label{sec:prelim}
 
 Throughout the proof of Theorem~\ref{thm:main}, we fix Lorentzian signature $(-, +, +)$ on $S^3$. Because $S^3$ is simply connected, $(S^3, g)$ is automatically orientable and time-orientable. By the Benenti--Sinjukov reformulation~\cite{Sin79,BM11} and~\cite[Definition~1.1]{BM15}, two smooth Lorentzian metrics $g, \bar{g}$ on a $3$-manifold $M$ are projectively equivalent if and only if the invertible $g$-self-adjoint $(1,1)$-tensor
@@ -302,7 +307,7 @@ Compactness is immediate because $C_{\mathrm{mult}}$ is the projection of the cl
 \emph{Step 1 (Nontriple double values).} Cover separated spectra by countably many disjoint pairs of rational open intervals $(I, J)$ ($I$ containing the double cluster, $J$ the simple spectator $\mu$). On the open spectral domain $W_{I, J}$ where two eigenvalues of~$L$ lie in~$I$ and the simple spectator $\mu$ lies in~$J$, the block half-trace $m := (\tr L - \mu)/2$ is smooth, and by \textbf{(P2)} the $2$-block $(h, B)$ (and hence~$m$) is intrinsic and independent of the spectator coordinate (so $dm \neq 0$ on $W_{I,J}$ implies $dm \neq 0$ along the $2$-leaf).
 \begin{itemize}[leftmargin=1.8em,itemsep=3pt]
 \item \emph{Definite $2$-blocks:} By Lemmas~\ref{lem:definite-isolated} and~\ref{lem:no-rank1}, scalar zeros of $B$ are isolated in each transverse disk, contributing at most countably many values of $m$ across countably many charts.
-\item \emph{Indefinite $2$-blocks:} Exclude the critical values of $m$ on $W_{I, J}$ (measure zero by Sard's theorem). In null coordinates $(x, y)$ on a $2$-dimensional leaf, $h = 2F(x, y)\,dx\,dy$ ($F > 0$); the $h$-self-adjoint matrix $B$ has equal diagonal entries~$m$, and the off-diagonal components of~\eqref{eq:sinjukov} (worked out in~\cite[Appendix~A]{G}) yield
+\item \emph{Indefinite $2$-blocks:} Exclude the critical values of $m$ on $W_{I, J}$ (measure zero by Sard's theorem). In null coordinates $(x, y)$ on a $2$-dimensional leaf, $h = 2F(x, y)\,dx\,dy$ ($F > 0$); the $h$-self-adjoint matrix $B$ has equal diagonal entries~$m$, and the off-diagonal components of~\eqref{eq:sinjukov} (worked out in~Appendix~\ref{app:work}) yield
 \begin{equation}\label{eq:indef-block}
 B = \begin{pmatrix} m & F P(x) \\ F Q(y) & m \end{pmatrix}, \qquad m_y = P F_x + \tfrac{1}{2} P' F, \qquad m_x = Q F_y + \tfrac{1}{2} Q' F,
 \end{equation}
@@ -382,7 +387,7 @@ Let $K \neq 0$ generate an effective smooth $S^1$-action in $\Isom(S^3, g)$. As 
 \begin{equation}\label{eq:one-active-global}
 Q_c = k(K^\flat)^2 \qquad \text{and} \qquad \adj(gA) = k \det(g)\, K \otimes K
 \end{equation}
-hold globally on $S^3$, where $A := L - cI$. On $\{K \neq 0\}$, \eqref{eq:one-active-global} forces $\rank A = 2$, $\ker A = \Span K$, and $g(K, K) = 0 \iff c$ is an algebraically multiple eigenvalue of $L$. Thus $q := g(A\cdot, \cdot)$ is $S^1$-invariant with kernel $\R K$ and defines a smooth nondegenerate symmetric bilinear form on the rank-$2$ quotient bundle $TS^3 / \R K$ (even where $g(K, K) = 0$). For $S^1$-invariant projectable lifts $X, Y$, the Koszul formula for $q = g(A\cdot, \cdot)$ simplifies via~\eqref{eq:sinjukov} (see~\cite[Appendix~A]{G}, with the right-hand side lying in $K^\perp = \im A$) to $A(\text{lift of } D_X Y) = A\nabla_X Y + g(X, Y)\ell^\sharp$, where $D$ is the Levi-Civita connection of $q$; applying this to $LY$ and $Y$ shows that the induced $q$-self-adjoint operator $\bar{L}$ satisfies the $2$-dimensional Sinjukov equation~\eqref{eq:sinjukov} for $q$ with the same horizontal covector $\ell = \tfrac{1}{2}\,d(\tr\bar{L})$. By \textbf{(P6)}, two geometric cases remain (Figure~\ref{fig:s1-obstruction}).
+hold globally on $S^3$, where $A := L - cI$. On $\{K \neq 0\}$, \eqref{eq:one-active-global} forces $\rank A = 2$, $\ker A = \Span K$, and $g(K, K) = 0 \iff c$ is an algebraically multiple eigenvalue of $L$. Thus $q := g(A\cdot, \cdot)$ is $S^1$-invariant with kernel $\R K$ and defines a smooth nondegenerate symmetric bilinear form on the rank-$2$ quotient bundle $TS^3 / \R K$ (even where $g(K, K) = 0$). For $S^1$-invariant projectable lifts $X, Y$, the Koszul formula for $q = g(A\cdot, \cdot)$ simplifies via~\eqref{eq:sinjukov} (see~Appendix~\ref{app:work}, with the right-hand side lying in $K^\perp = \im A$) to $A(\text{lift of } D_X Y) = A\nabla_X Y + g(X, Y)\ell^\sharp$, where $D$ is the Levi-Civita connection of $q$; applying this to $LY$ and $Y$ shows that the induced $q$-self-adjoint operator $\bar{L}$ satisfies the $2$-dimensional Sinjukov equation~\eqref{eq:sinjukov} for $q$ with the same horizontal covector $\ell = \tfrac{1}{2}\,d(\tr\bar{L})$. By \textbf{(P6)}, two geometric cases remain (Figure~\ref{fig:s1-obstruction}).
 
 \begin{figure}[ht]
 \centering
@@ -601,42 +606,194 @@ For geodesic completeness of either metric $\tilde{g} = \beta(t)^2 dt^2 + \beta(
 Finally, any common Killing field $X$ of $(g, \bar{g})$ preserves $L$ and hence $\tr L = \lambda(t) + 2$, forcing its $t$-component to vanish on the dense open set $\{\lambda' \neq 0\}$ and thus everywhere on the cover $N$. The mixed Killing equation then makes its horizontal component independent of $t$, so on each flat torus fiber it is a constant translation vector $w \in \R^2$ (a periodic affine field on $\R^2$ has zero linear part). Monodromy invariance forces $A w = w$, hence $w = 0$. Therefore the common isometry group of $(M, g, \bar{g})$ is discrete.
 \end{proof}
 
-\begin{remark}[A remark on a conjecture in~\cite{BM11}]\label{rem:bm11-conj}
-The index-two cover $N$ in the proof of Proposition~\ref{prop:sol-sharp} (and even the simpler constant-coefficient complete flat Lorentzian $\mathrm{Sol}$ torus bundle $(N, dt^2 + h, 2\,dt^2 + h)$) is a closed orientable non-Seifert $3$-manifold admitting two non-proportional geodesically complete Lorentzian metrics with the same geodesics. This shows that the literal Seifert conclusion of the conjecture stated at the end of Section~2 of~\cite[p.~4096]{BM11} does not hold without excluding $\mathrm{Sol}$ torus bundles. (The underlying complete flat Lorentzian $\mathrm{Sol}$ geometry is classical; see~\cite{Fr20} and~\cite[Section~8]{G} for further closed $3$-manifold examples.)
+\section{Catalogue of Flexible Closed Lorentzian \texorpdfstring{$3$}{3}-Manifolds and Failure Modes of the \texorpdfstring{$S^3$}{S3} Proof}\label{sec:catalogue}
+
+To situate Theorem~\ref{thm:main}, Corollary~\ref{cor:finite-pi1}, and Proposition~\ref{prop:sol-sharp} inside the global $3$-manifold landscape (Figure~\ref{fig:landscape}), we give six explicit constructions of closed $3$-manifolds admitting non-proportional smooth projectively equivalent Lorentzian pairs (these families are not claimed to be mutually disjoint or exhaustive).
+
+\begin{proposition}[Warped product family]\label{prop:warped-family}
+Let $(\Sigma, H)$ be a smooth $2$-dimensional Riemannian or Lorentzian manifold, let $f \colon \R \to (1, \infty)$ be a nonconstant smooth periodic function of period $T > 0$, set $a := f - 1 > 0$, and choose $\varepsilon \in \{\pm 1\}$ so that $g := \varepsilon a(t)^2\,dt^2 + a(t)\,H$ has Lorentzian signature. Then $g$ and
+\[
+\bar{g} := \varepsilon\left(\frac{a(t)}{f(t)}\right)^2 dt^2 + \frac{a(t)}{f(t)}\, H
+\]
+are smooth, non-affinely projectively equivalent Lorentzian metrics on $\R \times \Sigma$ with Benenti tensor $L = f(t)\,\partial_t \otimes dt + I_{T\Sigma}$. Whenever $(\Sigma, H)$ is geodesically complete, both $g$ and $\bar{g}$ are geodesically complete.
+\end{proposition}
+
+\begin{proof}
+For $g = \varepsilon a^2 dt^2 + a H$ and surface vector fields $Y, Z$, the Koszul formula gives $\nabla_Y \partial_t = (a'/(2a)) Y$ and $\proj_{\partial_t}(\nabla_Y Z) = -\varepsilon (a'/(2a^2)) H(Y, Z)\partial_t$, while $\nabla_{\partial_t}\partial_t = (a'/a)\partial_t$. Direct substitution verifies~\eqref{eq:sinjukov} for $L = f\,\partial_t \otimes dt + I_{T\Sigma}$ with $\ell = \tfrac{1}{2}\,df \not\equiv 0$, and $|\det L|^{-1} g(L^{-1}\cdot, \cdot) = \bar{g}$. For completeness of $\varepsilon \beta(t)^2 dt^2 + \beta(t) H$ ($\beta = a$ or $a/f$, uniformly bounded above and away from~$0$), the surface geodesic equation $\nabla^H_{\dot{z}}(\beta \dot{z}) = 0$ shows that the surface projection $z(s)$ is an $H$-geodesic in parameter $d\sigma = ds/\beta(t(s))$ with constant squared rescaled speed $C := H(\beta\dot{z}, \beta\dot{z})$. Energy conservation $\varepsilon \beta^2 \dot{t}^2 + C/\beta = E$ bounds $|\dot{t}|$ uniformly, so both $\sigma$ and $t$ stay bounded on every finite affine $s$-interval; completeness of $H$ then extends every geodesic to all $s \in \R$.
+\end{proof}
+
+Applying Proposition~\ref{prop:warped-family} and explicit flat-connection or nilmanifold constructions yields six flexible closed constructions:
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+\item \emph{Products $S^2 \times S^1$, $T^3$, and $\Sigma_g \times S^1$ (and periodic-monodromy surface bundles):} Take any complete Riemannian metric $H$ on a closed oriented surface $\Sigma$ and $\varepsilon = -1$ in Proposition~\ref{prop:warped-family}. Both metrics are time-orientable, geodesically complete, and non-affinely projectively equivalent, and descend to any surface mapping torus whose monodromy preserves $H$ (in particular, any finite-order diffeomorphism after averaging).
+\item \emph{Orientably fibered Seifert manifolds with orientable base and zero rational Euler class:} Choose a circle-invariant orbifold connection $1$-form whose basic curvature is exact; subtracting a pullback primitive from the base yields a flat $S^1$-connection $1$-form $\alpha$ with $\alpha(K) = 1$ and $d\alpha = 0$. For any orbifold Riemannian metric $H$ on the base, the metrics $\pi^* H - \alpha^2$ and $\pi^* H - 2\alpha^2$ are global, smooth, non-proportional, locally product, geodesically complete (the positive-definite connection metric $\pi^* H + \alpha^2$ is locally product, shares the Levi-Civita connection of both Lorentzian metrics, and is complete on the closed total space), and affinely equivalent; finite diagonal quotients of $\Sigma \times S^1$ also admit the non-affine warped pair of Proposition~\ref{prop:warped-family} by choosing a nonconstant periodic $f$ invariant under the induced finite action on the circle factor (in an invariant arclength coordinate) and averaging $H$ over the finite action on $\Sigma$.
+\item \emph{Hyperbolic-monodromy $\mathrm{Sol}$ torus bundles:} On $T^2 \times \R$, let $A := \bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\bigr) \in \mathrm{SL}(2, \Z)$ and glue $(z, t) \sim (Az, t + 1)$. The flat Lorentzian form $H(v, v) := \det(v, Av) = v_1^2 - v_1 v_2 - v_2^2$ on $T^2$ is $A$-invariant and its future cone is preserved by $A$ (since $\tr A = 3$, $\det A = 1$). Taking $\varepsilon = +1$ and $f(t) = 3 + \tfrac{1}{2}\cos(2\pi t)$ in Proposition~\ref{prop:warped-family} produces a closed, orientable, time-orientable, geodesically complete, non-affinely projectively equivalent Lorentzian pair (and even the constant metrics $dt^2 + H$ and $2\,dt^2 + H$ are complete and affinely equivalent). Because $\pi_1 = \Z^2 \rtimes_A \Z$ has no normal infinite cyclic subgroup ($A^k \neq I$ and $A$ has no eigenvalue $\pm 1$), this manifold is not Seifert~\cite{Sco83}.
+\item \emph{Rational homology $3$-spheres with $\mathrm{Sol}$ geometry (Proposition~\ref{prop:sol-sharp}):} The free dihedral semi-bundle quotient $M = (\R \times T^2)/\Gamma$ has $b_1(M) = 0$, infinite $\pi_1$, global time orientation, complete non-affine pair, and discrete common isometry group.
+\item \emph{Heisenberg $\mathrm{Nil}$ quotients (nonzero-Euler circle bundles over $T^2$):} On $\R^3$ with left-invariant $1$-forms $\alpha := dx$, $\beta := dy$, $\gamma := dz - x\,dy$ (descending to any left-translation quotient $\Gamma\backslash\mathrm{Heis}_3(\R)$ by a cocompact lattice $\Gamma$, in particular $\mathrm{Heis}_3(\Z)\backslash\mathrm{Heis}_3(\R)$), the Lorentzian metrics
+\[
+g := 2\alpha\gamma + \beta^2, \qquad \bar{g} := 2\alpha\gamma + \beta^2 + \alpha^2
+\]
+are smooth, non-proportional, geodesically complete, and affinely equivalent (as in~\cite[Remark~3.1]{BSV19}). Indeed, the global diffeomorphism $(x, y, z) \mapsto (x, Y, Z)$ with $Y := y - \tfrac{1}{2} x^2$ and $Z := z - \tfrac{1}{6} x^3$ satisfies $2\,dx\,dZ + dY^2 = 2\,dx(dz - x\,dy) + dy^2 = g$, so $(\R^3, g)$ is globally isometric to Minkowski space (hence complete, descending to completeness on the quotient) and $\alpha = dx$ is globally parallel for $g$, making $\bar{g} = g + \alpha^2$ affinely equivalent to $g$.
+\item \emph{A non-time-orientable pair on the Seifert rational homology $3$-sphere $\mathbb{RP}^3 \# \mathbb{RP}^3$:} On $S^2 \times (\R / 2\Z)$ with the round metric $H$ on $S^2$, the free orientation-preserving involution $(p, t) \mapsto (-p, -t)$ has quotient $M \cong \mathbb{RP}^3 \# \mathbb{RP}^3$ (cutting along a middle $S^2$ splits $M$ into two orientable interval bundles over $\mathbb{RP}^2$, each a punctured $\mathbb{RP}^3$); on the double cover $S^2 \times S^1$ the sheet involution negates $[dt]$, giving $b_1(M) = 0$ by transfer, while $\pi_1(M)$ is infinite. Taking $\varepsilon = -1$ and the $2$-periodic even function $f(t) = 3 + \tfrac{1}{2}\cos(\pi t)$ in Proposition~\ref{prop:warped-family} yields a complete non-affinely equivalent Lorentzian pair descending to $M$. Here the timelike direction $\partial_t$ reverses orientation downstairs, so this particular metric pair is non-time-orientable (even though $\mathbb{RP}^3 \# \mathbb{RP}^3$ itself admits time-orientable Lorentzian metrics), motivating the time-orientable example of Proposition~\ref{prop:sol-sharp}.
+\end{enumerate}
+
+\begin{remark}[Literal wording of the conjecture in~\cite{BM11}]\label{rem:bm11-conj}
+At the end of Section~2 of~\cite[p.~4096]{BM11} (\texttt{arXiv:0904.0535}, p.~22), Bolsinov and Matveev conjectured that if a closed $3$-manifold $M^3$ admits non-proportional geodesically equivalent metrics, at least one complete and at least one of signature $(-,+,+)$, then $M^3$ is a Seifert manifold with zero Euler class. Both the hyperbolic-monodromy $\mathrm{Sol}$ torus bundle in item~(3) above and the $\mathrm{Sol}$ semi-bundle of Proposition~\ref{prop:sol-sharp} satisfy these literal hypotheses (with both metrics complete, time-orientable, and even non-affinely equivalent) while admitting no Seifert fibration. Likewise, the complete Heisenberg $\mathrm{Nil}$ manifolds in item~(5) are Seifert with \emph{nonzero} Euler class. (The underlying complete flat Lorentzian $\mathrm{Sol}$ and $\mathrm{Nil}$ geometries are classical~\cite{Fr20}, and we make no priority claim for those metric families.)
 \end{remark}
 
-\begin{remark}[Elementary product, Seifert, and Heisenberg $\mathrm{Nil}$ examples]\label{rem:other-closed}
-For completeness in the landscape of Figure~\ref{fig:landscape}, several classical and elementary families of closed orientable $3$-manifolds also carry complete non-proportional Lorentzian pairs. On any product $\Sigma \times S^1$ (including $S^2 \times S^1$ and $T^3$) with a complete Riemannian surface $(\Sigma, H)$ and nonconstant periodic $f(t) > 1$ ($a := f - 1$), the warped metrics $g := -a(t)^2\,dt^2 + a(t)\,H$ and $\bar{g} := -(a/f)^2\,dt^2 + (a/f)\,H$ are complete and non-affinely projectively equivalent; similarly, any orientably fibered zero-Euler Seifert space admits a flat connection $1$-form $\alpha$ ($d\alpha = 0$, $\alpha(K) = 1$) yielding the affinely equivalent pair $\pi^* H - \alpha^2$ and $\pi^* H - 2\alpha^2$. Finally, on any cocompact left-translation quotient $\Gamma \backslash \mathrm{Heis}_3(\R)$ (a nonzero-Euler circle bundle over $T^2$ with $\mathrm{Nil}$ geometry), the left-invariant $1$-forms $\alpha := dx$, $\beta := dy$, $\gamma := dz - x\,dy$ yield the complete flat affine pair $g := 2\alpha\gamma + \beta^2$ and $\bar{g} := g + \alpha^2$ (as in~\cite[Remark~3.1]{BSV19}): the global diffeomorphism $(x, y, z) \mapsto (x, y - \tfrac{1}{2}x^2, z - \tfrac{1}{6}x^3)$ identifies $(\R^3, g)$ with Minkowski space and makes $\alpha = dx$ parallel. Full worked details and failure-mode diagnoses appear in~\cite[Section~8]{G}.
+\begin{remark}[Where the $S^3$ proof breaks on each flexible family]\label{rem:where-breaks}
+Every flexible closed example illuminates a specific topological obstruction used in Sections~\ref{sec:lemmas}--\ref{sec:propagation}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item On $\Sigma_g \times S^1$, $T^3$, zero-Euler Seifert spaces, and $\mathrm{Sol}$ torus bundles, $b_1 > 0$ allows the canonical closed $1$-form $\alpha$ of Lemma~\ref{lem:canonical-form} and the signed square root $u$ of the rank-$1$ shift $L - cI$ in Lemma~\ref{lem:no-rank1} (with $c = 1$ for the warped pairs of Proposition~\ref{prop:warped-family}, and $c = 2^{1/4}$ for the unrescaled affine Seifert pair in item~(2)) to be closed and nowhere zero without being exact.
+\item On the $\mathrm{Sol}$ rational homology $3$-sphere of Proposition~\ref{prop:sol-sharp}, $b_1(M) = 0$ and the manifold is globally time-orientable, yet the simple \emph{spacelike} eigenline $\partial_t$ reverses orientation under the deck reflections $s_0, s_1$. On the index-two cover $N$, $g_{tt} = a^2$ and $(L - I)\partial_t = a\partial_t$, so $g((L - I)\cdot, \cdot) = a^3\,dt^2$ with signed square root $u = \pm a^{3/2}\,dt$, while $|\det((\lambda I - L)|_{T T^2})| = a^2$ and unit base vector $a^{-1}\partial_t$ give normalized canonical $1$-form $\alpha = \pm dt$. Both forms reverse sign under the deck reflections and have nonzero period on $N$, where $H^1(N; \R) = \R[dt] \neq 0$. Thus $H^1(M; \R) = 0$ alone controls neither sign-twisted $1$-forms nor finite covers.
+\item On the Heisenberg $\mathrm{Nil}$ manifolds (item~5), the parallel null $1$-form $\alpha = dx$ has nonzero cohomology class $[\alpha] \neq 0$, defeating Lemma~\ref{lem:no-affine} directly.
+\end{itemize}
 \end{remark}
 
 \begin{figure}[ht]
 \centering
 \input{figures/fig5_v201}
-\caption{Topological landscape of smooth Lorentzian projective equivalence on closed orientable $3$-manifolds. Finite-$\pi_1$ manifolds (green, solid) are proved rigid in Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1}; the $\mathrm{Sol}$ torus semi-bundle ($b_1 = 0$, Proposition~\ref{prop:sol-sharp}, illustrated by four shared geodesics with distinct null slopes) together with the selected product, zero-Euler Seifert, $\mathrm{Sol}$, and Heisenberg $\mathrm{Nil}$ examples of Remarks~\ref{rem:bm11-conj}--\ref{rem:other-closed} (red, hatched) are flexible; open classes such as closed hyperbolic $3$-manifolds, nonzero-Euler Seifert manifolds over hyperbolic orbifolds, and the remaining graph-manifold classification (gray, dashed) motivate Open Problem~\ref{prob:classification}, while higher odd spheres $S^{2k+1}$ ($k \ge 2$) are posed as an open conjecture in Conjecture~\ref{conj:odd-spheres}.}
+\caption{Topological landscape of smooth Lorentzian projective equivalence on closed orientable $3$-manifolds. Finite-$\pi_1$ manifolds (green, solid) are proved rigid in Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1}; the $\mathrm{Sol}$ torus semi-bundle ($b_1 = 0$, Proposition~\ref{prop:sol-sharp}, illustrated by four shared geodesics with distinct null slopes) together with the product, zero-Euler Seifert, $\mathrm{Sol}$, Heisenberg $\mathrm{Nil}$, and non-time-orientable $\mathbb{RP}^3\#\mathbb{RP}^3$ examples of Section~\ref{sec:catalogue} (red, hatched) are flexible; open classes such as closed hyperbolic $3$-manifolds, nonzero-Euler Seifert manifolds over hyperbolic orbifolds, and the remaining graph-manifold classification (gray, dashed) motivate Open Problem~\ref{prob:classification}, while higher odd spheres $S^{2k+1}$ ($k \ge 2$) are posed as an open conjecture in Conjecture~\ref{conj:odd-spheres}.}
 \label{fig:landscape}
 \end{figure}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
 
-Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1} reveal a sharp reversal between Riemannian and Lorentzian projective geometry in dimension~$3$. Whereas Matveev's Riemannian classification~\cite{Mat02,Mat03} places $S^3$ and all lens spaces on the flexible side and rules out $\mathrm{Sol}$ and $\mathrm{Nil}$ manifolds, in smooth Lorentzian signature every closed $3$-manifold with finite fundamental group is projectively rigid, while explicit $\mathrm{Sol}$ torus bundles and the $\mathrm{Sol}$ rational homology $3$-sphere semi-bundle of Proposition~\ref{prop:sol-sharp} admit complete, time-orientable, non-affinely projectively equivalent pairs. Proposition~\ref{prop:noncompact} simultaneously demonstrates why global compactness is indispensable in our proof: without it, flat-bump Jordan collars allow chamber constant eigenvalues to switch across seams with zero global overlap and discrete common symmetry.
-
-The topological picture for closed Lorentzian $3$-manifolds and the higher-dimensional sphere problem point naturally to the following conjecture and open problem (Figure~\ref{fig:landscape}).
+Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1} establish a sharp reversal between Riemannian and Lorentzian projective geometry in dimension~$3$: whereas lens spaces (including $S^3$) are flexible and $\mathrm{Sol}$/$\mathrm{Nil}$ manifolds are rigid in Matveev's Riemannian classification~\cite{Mat02,Mat03}, in smooth Lorentzian signature every closed $3$-manifold with finite fundamental group is projectively rigid, while the explicit $\mathrm{Sol}$ torus bundles, the $\mathrm{Sol}$ rational homology $3$-sphere semi-bundle of Proposition~\ref{prop:sol-sharp}, and the Heisenberg $\mathrm{Nil}$ lattice quotients of Section~\ref{sec:catalogue} all admit complete non-proportional pairs. Together with Proposition~\ref{prop:noncompact}, these results pinpoint the exact global boundaries of our method and motivate the following conjecture and open problem (Figure~\ref{fig:landscape}).
 
 \begin{conjecture}[Higher-dimensional odd spheres]\label{conj:odd-spheres}
 For every integer $k \ge 2$, the odd-dimensional sphere $S^{2k+1}$ admits no two non-proportional smooth projectively equivalent Lorentzian metrics.
 \end{conjecture}
 
-Even-dimensional spheres admit no Lorentzian metrics at all because their Euler characteristic is nonzero, so odd spheres $S^{2k+1}$ are the natural higher-dimensional counterparts of Burns--Matveev Question~12.0.5. Our $3$-dimensional proof relies essentially on $2$-dimensional splitting blocks (isothermal holomorphicity in definite blocks and null coordinates~\eqref{eq:indef-block} in indefinite blocks) and on Raymond's classification of smooth $S^1$-actions on $S^3$. In higher odd dimensions $2k + 1 \ge 5$, although $g$-self-adjoint real Jordan blocks in Lorentzian signature still have size at most~$3$, additional spacelike eigendirections, simultaneous eigenvalue collisions, higher-dimensional splitting blocks, and higher-rank compact torus actions all require new arguments.
+Since even-dimensional spheres admit no Lorentzian metrics, $S^{2k+1}$ ($k \ge 2$) is the natural higher-dimensional sequel to Burns--Matveev Question~12.0.5. In higher odd dimensions $2k + 1 \ge 5$, although $g$-self-adjoint real Jordan blocks in Lorentzian signature still have size at most~$3$, additional spacelike eigendirections, simultaneous eigenvalue collisions, higher-dimensional splitting blocks lacking $2$-dimensional isothermal holomorphicity, and higher-rank compact torus actions all require new arguments.
 
 \needspace{6\baselineskip}
 \begin{openproblem}[Topological classification of closed Lorentzian $3$-manifolds]\label{prob:classification}
 Characterize all closed orientable smooth $3$-manifolds that admit two non-proportional smooth projectively equivalent Lorentzian metrics. In particular, does a closed orientable smooth $3$-manifold admit such a pair if and only if it is finitely covered by a surface bundle over $S^1$ whose fiber is $T^2$ (including $T^3$, $\mathrm{Nil}$, and $\mathrm{Sol}$ torus bundles) or $S^2$, or whose monodromy has finite order in the mapping class group of the fiber?
 \end{openproblem}
 
-In this direction, Theorem~\ref{thm:main} and Corollary~\ref{cor:finite-pi1} settle the spherical ($|\pi_1| < \infty$) class on the rigid side, while Proposition~\ref{prop:sol-sharp} and Remarks~\ref{rem:bm11-conj}--\ref{rem:other-closed} (with full catalogue in~\cite[Section~8]{G}) exhibit flexible examples among products $\Sigma_g \times S^1$, zero-Euler Seifert manifolds, $\mathrm{Sol}$ torus bundles and semi-bundles, and integral Heisenberg $\mathrm{Nil}$ bundles. Closed hyperbolic $3$-manifolds, nonzero-Euler Seifert manifolds over hyperbolic orbifolds (such as the Brieskorn homology sphere $\Sigma(2,3,7)$), and general graph manifolds remain natural testing grounds for a complete Lorentzian counterpart of Matveev's Riemannian classification~\cite{Mat02,Mat03}.
+Closed hyperbolic $3$-manifolds, nonzero-Euler Seifert manifolds over hyperbolic orbifolds (such as the Brieskorn homology sphere $\Sigma(2,3,7)$), and general graph manifolds remain natural testing grounds for completing the Lorentzian counterpart of Matveev's Riemannian classification~\cite{Mat02,Mat03}.
+
+\appendix
+\section{Worked Tensor, ODE, Parity, and Collar Calculations}\label{app:work}
+
+This appendix records the explicit coordinate and covariant calculations supporting Sections~\ref{sec:lemmas}--\ref{sec:sharpness}.
+
+\subsection*{A.1. Determinant derivative in Lemma~\ref{lem:canonical-form}}
+Let $D = V^\perp$, $B = (\lambda I - L)|_D$, and $X, Y \in D$. Using $X(\lambda) = 0$ and $(\lambda I - L)V = 0$, decomposing $\nabla_X(BY) = (\nabla^D_X B)Y + B(\nabla^D_X Y) + \varepsilon g(\nabla_X(BY), V) V$ and substituting~\eqref{eq:sinjukov} gives
+\[
+(\nabla^D_X B) Y = -\proj_D\big((\nabla_X L) Y\big) = -\ell(Y) X - g(X, Y)\proj_D(\ell^\sharp).
+\]
+Composing with $B^{-1}$ yields $(B^{-1}\nabla^D_X B) Y = -\ell(Y) B^{-1}X - g(X, Y) B^{-1}\proj_D(\ell^\sharp)$. Taking the trace over $Y \in D$ (using that $\tr_D(Y \mapsto \ell(Y) B^{-1}X) = \ell(B^{-1}X)$ and $\tr_D(Y \mapsto g(X, Y) B^{-1}\proj_D(\ell^\sharp)) = g(X, B^{-1}\proj_D(\ell^\sharp)) = \ell(B^{-1}X)$ by $g$-self-adjointness of $B^{-1}$) gives
+\[
+X(\log |\det B|) = \tr_D(B^{-1}\nabla^D_X B) = -2\ell(B^{-1} X).
+\]
+Hence $f := |\det B|^{-1/2}$ satisfies $df(X) = f\,\ell(B^{-1}X)$ for all $X \in D$, and with $\omega = g(V, \cdot)$,
+\[
+d(f\omega)(V, X) = V(f)\omega(X) - X(f)\omega(V) + f\,d\omega(V, X) = 0 - \varepsilon f\,\ell(B^{-1}X) + \varepsilon f\,\ell(B^{-1}X) = 0.
+\]
+
+\subsection*{A.2. Prolonged concircular connection in Lemma~\ref{lem:no-rank1}}
+On $W = \{A \neq 0\}$ where $A_{ij} = \sigma u_i u_j$ and $\nabla_X u = k X^\flat$, let $e_1, e_2, e_3$ be a local $g$-orthonormal frame ($\varepsilon_a = g(e_a, e_a)$). From $R(X, Y)u = \nabla_X(k Y^\flat) - \nabla_Y(k X^\flat) - k[X, Y]^\flat = X(k) Y^\flat - Y(k) X^\flat$, contracting with $Y = e_a$ and evaluating on $e_a$ gives
+\[
+\sum_{a=1}^3 \varepsilon_a (R(X, e_a) u)(e_a) = \sum_{a=1}^3 \varepsilon_a \big(X(k) g(e_a, e_a) - e_a(k) g(X, e_a)\big) = 3 X(k) - X(k) = 2 X(k).
+\]
+On the other hand, $(R(X, e_a) u)(e_a) = -u(R(X, e_a) e_a) = -g(R(X, e_a) e_a, u^\sharp)$, so summing over $a$ gives $-\Ric(X, u^\sharp)$, yielding $dk(X) = -\tfrac{1}{2}\Ric(u^\sharp, X)$. Moreover, $\operatorname{div}(\ell^\sharp) = \sigma \operatorname{div}(k u^\sharp) = \sigma(u^\sharp(k) + k\operatorname{div}(u^\sharp)) = \sigma(-\tfrac{1}{2}\Ric(u^\sharp, u^\sharp) + 3k^2)$, so
+\[
+\mu := \tfrac{1}{3}\big(\operatorname{div}(\ell^\sharp) + \tfrac{1}{2}\Ric_{ij} A^{ij}\big) = \sigma k^2,
+\]
+confirming $\mathcal{H} = \sigma (u, k) \otimes (u, k)$ on $W$.
+
+\subsection*{A.3. Null-coordinate ODE and multiplicity transport in Theorem~\ref{thm:measure-zero}}
+On an indefinite $2$-block with $h = 2F(x, y)\,dx\,dy$ ($F > 0$), the nonzero Christoffel symbols are $\Gamma^x_{xx} = F_x/F$ and $\Gamma^y_{yy} = F_y/F$. Writing $B = \bigl(\begin{smallmatrix} m & FP \\ FQ & m \end{smallmatrix}\bigr)$ (the most general $h$-self-adjoint matrix with half-trace $m$ and off-diagonal entries scaled by $F$), since $\ell = dm$ and $B^x_y = FP$, $B^y_x = FQ$, the four off-diagonal components of~\eqref{eq:sinjukov} read
+\begin{align*}
+(\nabla_y B)^x_y &= F P_y = 0, & (\nabla_x B)^y_x &= F Q_x = 0,\\
+(\nabla_x B)^x_y &= 2P F_x + F P_x = 2m_y, & (\nabla_y B)^y_x &= 2Q F_y + F Q_y = 2m_x,
+\end{align*}
+establishing~\eqref{eq:indef-block}. On a regular half-trace fiber of Theorem~\ref{thm:measure-zero} (where $dm \neq 0$), choose null coordinates so that $P(x) \neq 0$ and $Q(y_0) = Q'(y_0) = 0$; then $m_x = 0$ and $m_y \neq 0$ along this orbit segment, and $W = (m_y / F)\partial_x$ satisfies $\nabla^h_W W = (m_y/F)\big(\partial_x(m_y/F) + (F_x/F)(m_y/F)\big)\partial_x = ((m_y)_x / F) W = (m_{xy}/F) W$. Differentiating $m_x = Q F_y + \tfrac{1}{2} Q' F$ in $y$ at $y = y_0$ gives $m_{xy} = \tfrac{1}{2} Q''(y_0) F$, so $k = m_{xy}/F = \tfrac{1}{2} Q''(y_0)$ is constant along $x$. Since $B - mI = F P\,\partial_x \otimes dy = (F^2 P / m_y^2)\, W \otimes dm$, setting $s = F^2 P / m_y^2$ and differentiating along $W = (m_y / F)\partial_x$ using $P F_x + \tfrac{1}{2} P' F = m_y$ yields
+\[
+W(s) = \frac{m_y}{F}\left(\frac{2F F_x P + F^2 P'}{m_y^2} - \frac{2 F^2 P m_{xy}}{m_y^3}\right) = \frac{m_y}{F}\left(\frac{2F m_y}{m_y^2} - \frac{2 F s k}{m_y}\right) = 2 - 2ks.
+\]
+The same derivation holds verbatim through a regular scalar point ($P = Q = 0$, $dm \neq 0$): swapping $x$ and $y$ if needed gives $m_y \neq 0$ (hence $P' \neq 0$, which forces $Q \equiv 0$ locally by $PQ \ge 0$), and the formulas $s = F^2 P / m_y^2$ and $W(s) = 2 - 2ks$ divide only by $m_y$ and never by $P$.
+
+For the triple-point Hessian identity~\eqref{eq:hessV}, at a triple point $p$ both $U(p) = 0$ and $dU|_p = 0$ (hence $N_p u_p = 0$, i.e.\ $\ell \circ N_p = 0$), so differentiating $dV(X) = 2\ell(N^2 X) - \tfrac{4}{3} U\ell(X)$ along $Y$ at $p$ kills the $-\tfrac{4}{3} U\ell$ term and leaves
+\begin{align*}
+(\Hess V)_p(Y, X)
+  &= 2 H(Y, N^2 X) + 2\ell\big((\nabla_Y N) N X\big) + 2\ell\big(N(\nabla_Y N) X\big)\\
+  &= 2 H(Y, N^2 X) + 2 g(u, u) g(Y, N X),
+\end{align*}
+using $\ell \circ N_p = 0$ and $(\nabla_Y N) Z = \ell(Z) Y + g(Y, Z) u - \tfrac{2}{3}\ell(Y) Z$ on $Z = NX$; since $\Hess V = 0$ at $p$, dividing by~$2$ gives~\eqref{eq:hessV}.
+
+For the multiplicity transport identity~\eqref{eq:chi-transport}, Jacobi's formula and~\eqref{eq:sinjukov} give
+\begin{align*}
+d_x\chi\big((L_x - tI)X\big) &= \tr\big(\adj(L_x - tI)\nabla_{(L_x - tI)X} L\big)\\
+&= \tr\Big(\adj(L_x - tI)\big((L_x - tI)X \otimes \ell + \ell^\sharp \otimes g((L_x - tI)X, \cdot)\big)\Big).
+\end{align*}
+Using $\adj(L - tI)(L - tI) = \chi(x, t)\,I$ in the first term and $g$-self-adjointness of $L - tI$ and $\adj(L - tI)$ in the second term gives $\chi(x, t)\,\ell(X) + \chi(x, t)\,\ell(X) = 2\ell(X)\,\chi(x, t)$.
+
+\subsection*{A.4. Quotient Koszul formula, boundary parity, and Killing prolongation (Section~\ref{sec:no-global})}
+In Theorem~\ref{thm:no-S1} (one-active case), let $X, Y, Z$ be $S^1$-invariant lifts of vector fields on the orbit space. Because $q(U, W) = g(AU, W)$ and $A$ satisfies~\eqref{eq:sinjukov}, differentiating $q$ via the Koszul formula gives
+\[
+2q(D_X Y, Z) = 2g(A\nabla_X Y, Z) + g((\nabla_X A)Y, Z) + g((\nabla_Y A)X, Z) - g((\nabla_Z A)X, Y),
+\]
+where the last three terms simplify by~\eqref{eq:sinjukov} to $2g(X, Y)\ell(Z) = 2g(g(X, Y)\ell^\sharp, Z)$ (the terms $\ell(Y)g(X, Z)$ and $\ell(X)g(Y, Z)$ cancel against $-g((\nabla_Z A)X, Y)$). Hence $A(\text{lift of } D_X Y) = A\nabla_X Y + g(X, Y)\ell^\sharp$. Replacing $Y$ by $LY$ and subtracting $L$ applied to the identity for $Y$ (using $AL = LA$, $A - L = -cI$, and $A(\text{lift of }\bar{\ell}^\sharp) = \ell^\sharp$) gives
+\begin{align*}
+A\big(\text{lift of } (D_X \bar{L}) Y\big)
+  &= A\big((\nabla_X L) Y\big) + g(X, LY)\ell^\sharp - g(X, Y) L\ell^\sharp\\
+  &= \ell(Y) AX + g(X, AY)\ell^\sharp
+   = A\big(\ell(Y) X + q(X, Y)\,\text{lift of }\bar{\ell}^\sharp\big),
+\end{align*}
+which descends modulo $\ker A = \R K$ to $(D_X \bar{L}) Y = \ell(Y) X + q(X, Y) \bar{\ell}^\sharp$, where $\bar{\ell}^\sharp$ is the $q$-dual of $\ell$.
+
+At a fixed-circle axis in Case~2, rotating by $\pi \in \mathrm{SO}(2)$ acts by $(x, y, z) \mapsto (-x, -y, z)$. Thus along the ray $(r, 0, z)$, $g_{rr}, g_{zz}, q_{rr}, q_{zz}, L^r_r, L^z_z$ are even functions of $r$, while $g_{rz}, q_{rz}, L^r_z, L^z_r$ are odd. Since $A$ vanishes on the normal plane at $r = 0$, $q_{rr} = O(r^2)$, so $q_{ss} = q_{rr}/(4r^2)$ and $q_{sz} = q_{rz}/(2r)$ are smooth even functions of $r$, hence smooth functions of $s = r^2$ up to $s = 0$ by Whitney's even-function theorem. Likewise $\bar{L}^s_z = 2r L^r_z$ and $\bar{L}^z_s = L^z_r / (2r)$ are smooth functions of $s$ up to $s = 0$.
+
+In Theorem~\ref{thm:no-global-const}, expanding $\nabla_b(\varepsilon\alpha_c\alpha_a) - \nabla_c(\varepsilon\alpha_b\alpha_a)$ on $U$ via $J_{bc} = \nabla_b\alpha_c = -J_{cb}$ yields
+\[
+\varepsilon(\alpha_a J_{bc} + \alpha_c J_{ba} - \alpha_a J_{cb} - \alpha_b J_{ca}) = \varepsilon(2\alpha_a J_{bc} - \alpha_b J_{ca} - \alpha_c J_{ab}) = 3\varepsilon\alpha_a J_{bc},
+\]
+because $\alpha \wedge d\alpha = 0$ is equivalent to $\alpha_a J_{bc} + \alpha_b J_{ca} + \alpha_c J_{ab} = 0$. Dividing by~$3$ gives $M_{a;bc} = \varepsilon\alpha_a J_{bc}$, and applying $\nabla_d$ gives $\nabla_d M_{a;bc} = \varepsilon J_{da} J_{bc} + \varepsilon \alpha_a C_{dbc}{}^i\alpha_i = \varepsilon J_{da} J_{bc} + C_{dbc}{}^i Q_{ai}$, confirming $N_{da;bc} = \varepsilon J_{da} J_{bc}$.
+
+\subsection*{A.5. Explicit collar pullback check in Proposition~\ref{prop:noncompact}}
+On $\{y > 0\} \subset U_-$, $b \equiv 0$, $F = e^x$, $a = ye^x$, and the collar map $T = \tfrac{1}{2}(x + \log y)$, $r = \tfrac{1}{2}(x - \log y)$, $s = w$ inverts to $x = T + r$, $y = e^{T - r}$, $w = s$. Then $dx = dT + dr$, $dy = e^{T - r}(dT - dr)$, $F\,dx\,dy = e^{2T}(dT^2 - dr^2)$, and $h = 2F\,dx\,dy = \tau(dT^2 - dr^2)$ where $\tau = 2e^{2T}$. In the $(T, r)$-basis, $B\partial_T = \tau\partial_T$ and $B\partial_r = 0$ (since $B\partial_x = ye^x\partial_x + y^2 e^x\partial_y$ and $B\partial_y = e^x\partial_x + ye^x\partial_y$, giving $B(\partial_x + y\partial_y) = 2ye^x(\partial_x + y\partial_y)$ and $B(\partial_x - y\partial_y) = 0$, while $\partial_T = \partial_x + y\partial_y$ and $\partial_r = \partial_x - y\partial_y$). Thus $(B - I)\partial_T = (\tau - 1)\partial_T$, $(B - I)\partial_r = -\partial_r$, and $\det(B - I) = 1 - \tau$. Substituting into $g_e = h((B - I)\cdot, \cdot) \oplus \det(B - I)\,dw^2$ yields
+\[
+g_e = \tau(\tau - 1)\,dT^2 + \tau\,dr^2 + (1 - \tau)\,ds^2 = g_0, \qquad L_e = B \oplus 1 = \operatorname{diag}(0, \tau, 1) = L_0.
+\]
+On $\{y > 0\} \subset U_+$, replacing $(T, r, s)$ by $(-T, s, r)$ replaces $\tau$ by $1 - \tau$ (since $\tau(T) = 1 - 2e^{-2T}$ for $T \ge T_0$) and $L_e$ by $I - L_e$, pulling $(g_0, L_0)$ back identically to $(g_e, I - L_e)$.
+
+\section{Alternative Self-Contained \texorpdfstring{$3$}{3}-Dimensional Arguments and Technical Remarks}\label{app:alt}
+
+The main proof in Sections~\ref{sec:prelim}--\ref{sec:propagation} follows our primary architecture invoking \textbf{(P1)}--\textbf{(P6)}. For readers interested in reducing external dependencies or checking subtle smooth-category edge cases, we record three self-contained alternative derivations and six technical remarks.
+
+\subsection*{B.1. Elementary $3$-dimensional proofs of \textbf{(P1)} and \textbf{(P3)} on $S^3$}
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+\item \emph{Direct proof of \textbf{(P1)} on $S^3$ via \textbf{(P2)}:} Let $b(x) \ge 0$ be the largest imaginary part of the roots of $\chi(x, \cdot)$ (continuous on compact $S^3$). If $\max b > 0$, near a maximizer $p$ there is a simple real spectator and a conjugate pair $z = a + ib$, $\bar{z}$. Splitting off the $2$-block $(h, B)$ via \textbf{(P2)}, the operator $J := (B - aI)/b$ is an almost complex structure on the $2$-leaf. Evaluating~\eqref{eq:chi-transport} at $t = z$ (where $\partial_t\chi(z) \neq 0$) gives $dz \circ B = z\,dz$ on the leaf, i.e.\ $dz \circ J = i\,dz$, so $z$ is holomorphic in local holomorphic coordinates for the integrable $2$-dimensional almost complex structure $J$. By the maximum principle, the harmonic function $b = \operatorname{Im} z$ is locally constant near $p$, and by splitting it is independent of the spectator coordinate. Hence $\{b = \max b\}$ is open and closed in $S^3$, giving a globally simple real eigenline on $S^3$, contradicting Lemma~\ref{lem:canonical-form}.
+\item \emph{Direct proof of \textbf{(P3)} in dimension~$3$:} If a continuous eigenvalue $\lambda$ has geometric multiplicity $\ge 2$ on an open set $U$, shrink to a nonempty open subset $U_0 \subset U$ of constant spectral type and rank so that $\lambda$ and $\ker(L - \lambda I)$ are smooth. Even a degenerate $2$-plane in signature $(-, +, +)$ contains two linearly independent non-null vectors; extend them locally to smooth non-null eigenvectors $Y_1, Y_2$. Differentiating $L Y_a = \lambda Y_a$ via~\eqref{eq:sinjukov} and pairing with $Y_a$ gives $g(Y_a, Y_a)\,d\lambda(X) = 2\ell(Y_a) g(X, Y_a)$ for $a = 1, 2$, forcing $d\lambda$ to be proportional to two linearly independent covectors, hence $d\lambda \equiv 0$. Thus $\lambda \equiv c$ on $U_0$, so $Q_c \equiv 0$ on $U_0$ and hence $Q_c \equiv 0$ everywhere on the connected $3$-manifold by Lemma~\ref{lem:id-principle}. Consequently $\rank(L - cI) \le 1$ everywhere, so $c$ has geometric multiplicity at least~$2$ at every point (and equals the original continuous function on its entire domain, since in dimension~$3$ a repeated root is unique). This proves \textbf{(P3)} independently in dimension~$3$; on $S^3$, applying only the first (independently proved) assertion of Lemma~\ref{lem:no-rank1} then yields the contradiction.
+\end{itemize}
+
+\subsection*{B.2. Direct covariant proof of $\Lie_K L = 0$ without \textbf{(P4)} or Lemma~\ref{lem:no-T2}}
+If one establishes the existence of a global constant eigenvalue $c_*$ first (noting that when $U_{\mathrm{sim}} = \emptyset$, Theorem~\ref{thm:measure-zero} directly gives a global constant repeated root $c_*$, while when $U_{\mathrm{sim}} \neq \emptyset$, Section~\ref{sec:propagation} supplies $c_*$ without invoking Section~\ref{sec:no-global}), then Theorem~\ref{thm:no-global-const} produces a nontrivial global Killing field $K = \alpha^\sharp$ satisfying $Q_{c_*} = \varepsilon(K^\flat)^2$ and $AK = 0$ globally ($A := L - c_* I$). Putting $JX := \nabla_X K$ ($J^* = -J$), differentiating $AK = 0$ via~\eqref{eq:sinjukov} and taking $g$-adjoints gives
+\[
+AJ = -\ell(K) I - \ell^\sharp \otimes K^\flat, \qquad JA = \ell(K) I + K \otimes \ell.
+\]
+Hence, since $(\nabla_K L)X = (K \otimes \ell + \ell^\sharp \otimes K^\flat)X$ and $AJ - JA = -2\ell(K) I - \ell^\sharp \otimes K^\flat - K \otimes \ell$, the two rank-$1$ terms cancel identically and the covariant Lie derivative simplifies to
+\[
+\Lie_K L = \nabla_K L + AJ - JA = -2\ell(K) I.
+\]
+Taking traces gives $2\ell(K) = K(\tr L) = \tr(\Lie_K L) = -6\ell(K)$, forcing $8\ell(K) = 0$ and therefore $\Lie_K L \equiv 0$ globally without invoking \textbf{(P4)}.
+
+If $K$ has a zero, its compact flow closure $T$ fixes that point and embeds faithfully in $\mathrm{SO}^+(1,2)$ (maximal compact rank~$1$), so $T \cong S^1$ directly and Theorem~\ref{thm:no-S1} Case~2 applies without Lemma~\ref{lem:no-T2} or quartic division; if $K$ has no zero, then $q := g(A\cdot, \cdot)$ defines a smooth nondegenerate invariant bilinear form on $E := TS^3 / \R K$ everywhere. Let $T := \operatorname{cl}(\exp(\R K)) \subset \Isom(S^3, g)$ be the compact torus closure of the flow (by \textbf{(P5)}). If $q$ were Lorentzian, then simple connectivity of $S^3$ would orient and $q$-time-orient $E$, and connected $T$ would preserve both orientations; every point stabilizer in $T$ would act on $(E_x, q)$ as a compact subgroup of $\mathrm{SO}^+(1,1) \cong \R$, hence trivially, while fixing $K_x$, so its tangent representation would be compact and unipotent, hence the identity. Thus $T$ would act freely on $S^3$: a free $T^3$-action would make $S^3$ a torus, a free $T^2$-action would fiber $S^3$ over $S^1$ (contradicting $\pi_1(S^3) = 0$), and a free $S^1$-action would induce a Lorentzian metric on $S^3/S^1 \cong S^2$, all impossible. Hence $q$ is definite (normalized positive definite), and the upstairs transverse null-branch cutoff of Theorem~\ref{thm:no-S1} Case~1 constructs a global closed $1$-form $\eta = dF$ on $S^3$ with $dF(K) = 1$ (without requiring closed $K$-orbits), impossible at a maximum of~$F$.
+
+\subsection*{B.3. Six technical remarks on smooth-category subtleties}
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \emph{Smooth Jordan-to-scalar transitions without analyticity (Theorem~\ref{thm:measure-zero}, Step~1):} At a regular half-trace value $c$, a scalar point ($P = Q = 0$) with $dm \neq 0$ forces $P'$ or $Q'$ nonzero; the factor with nonzero derivative changes sign across the point, forcing the other factor to vanish identically nearby by $PQ \ge 0$, so $W = \grad_h m$ stays tangent to the compact joint fiber $\mathcal{F}$ even at scalar points. Boundedness of $s$ in $W(s) = 2 - 2ks$ then forces $k \neq 0$ and $s = 1/k$, ruling out scalar regular points altogether.
+\item \emph{Differentiating $b$ without smoothness of $\mathcal{T}_c$ (Theorem~\ref{thm:measure-zero}, Step~2):} We never assume the compact triple fiber $\mathcal{T}_c$ is a manifold. The $4$-variable transport flow in $(x, t)$ produces a smooth embedded $2$-dimensional surface $\Sigma_c \subset \mathcal{T}_c$ through the maximizer $p$, and $b = g(N^2 Z, Z)$ is differentiated tangentially only along $E \in T_p\Sigma_c$.
+\item \emph{Exact periodicity from Poincar\'e recurrence (Theorem~\ref{thm:chamber-const}, Step~4):} Recurrence for $\Phi_1$ on the finite-measure set $D_\delta$ produces $\Phi_{s_n}(p) \to p$; an $o(1)$ shift in flow time lands on the connected local $\ker\alpha$-plaque through $p$, where all points share the identical unshifted profile $T$, producing an exact positive period of $T$.
+\item \emph{Independence of $a$ and $b$ in the middle-root case (Theorem~\ref{thm:chamber-const}, Step~5):} Uniform separation $b - a \ge u - l > 0$ prevents $a = b$ collisions, and Step~1 prevents finite-time mixed collisions, so $X, X_a, X_b$ generate a complete commuting $\R^3$-action acting transitively on each connected component of $\widetilde{C}$, each covering $C$ surjectively.
+\item \emph{Flat plateaus at mixed walls (Lemma~\ref{lem:Gic} and Theorem~\ref{thm:global-const}):} Lemma~\ref{lem:Gic} tracks constancy along \emph{complete} normalized orbits, while Theorem~\ref{thm:global-const} operates on each maximal nonzero subrectangle of $P(x)Q(y) \neq 0$, which always reaches a Jordan boundary point where one factor vanishes while the other remains nonzero.
+\item \emph{Smoothness of the fixed-axis quotient (Theorem~\ref{thm:no-S1}, Case~2):} Axis parity in $(s = r^2, z)$ makes $q$ and $\bar{L}$ smooth up to $\partial D^2$, with $\det(q_{(s,z)}) = \tfrac{k}{4}\det(g_{(x,y,z)}) \neq 0$ guaranteed globally by~\eqref{eq:one-active-global}.
+\end{enumerate}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt plus 0.4pt}
@@ -672,12 +829,12 @@ C.~Frances,
 Ann. Henri Lebesgue \textbf{3} (2020), 407--471;\newline
 \url{https://arxiv.org/abs/1804.08695}
 
-\bibitem{G}
+\bibitem{Gfocused}
 D.~Goel,
-\emph{Expanded Version of ``The Burns--Matveev (2021) Lorentzian 3-sphere problem has a negative answer''},
-preprint, 2026;\newline
-\url{https://hexagonmath.org/2612.00416}\newline
-(Zenodo: \url{https://doi.org/10.5281/zenodo.24816886})
+\emph{The Burns--Matveev (2021) Lorentzian 3-sphere problem has a negative answer},
+focused preprint, 2026;\newline
+\url{https://hexagonmath.org/2612.00415}\newline
+(Zenodo: \url{https://doi.org/10.5281/zenodo.24816938})
 
 \bibitem{KM16}
 B.~Kruglikov and V.~S.~Matveev,
